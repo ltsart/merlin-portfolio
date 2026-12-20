@@ -879,6 +879,136 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
   margin-bottom: 52px;
 }
 
+/* 專案脈絡：背景／挑戰／關鍵決策／成果 */
+.proj-detail-desc:has(+ .proj-story) { margin-bottom: 44px; }
+.proj-story { margin-bottom: 56px; }
+.proj-story-sec + .proj-story-sec { margin-top: 40px; }
+.proj-story-heading {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.proj-story-heading::before {
+  content: '';
+  width: 4px; height: 16px;
+  border-radius: 2px;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+.proj-story p,
+.proj-story-list li {
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--text-2);
+}
+.proj-story-list { list-style: none; }
+.proj-story-list li { position: relative; padding-left: 16px; }
+.proj-story-list li + li { margin-top: 12px; }
+.proj-story-list li::before {
+  content: '';
+  position: absolute; left: 2px; top: .85em;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.proj-story-list strong { color: var(--text-1); font-weight: 700; }
+@media (max-width: 600px) {
+  .proj-story p, .proj-story-list li { font-size: 14px; }
+  .proj-story-sec + .proj-story-sec { margin-top: 32px; }
+}
+
+/* 成果數字 */
+.proj-story p + .proj-story-list { margin-top: 10px; }
+.proj-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.proj-stat {
+  padding: 18px 16px;
+  border-radius: var(--radius-l);
+  background: var(--primary-light);
+}
+.proj-stat-num { font-size: 32px; font-weight: 800; line-height: 1.1; color: var(--primary-dark); }
+.proj-stat-num small { font-size: 14px; font-weight: 600; margin-left: 2px; }
+.proj-stat-title { margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--text-1); line-height: 1.5; }
+.proj-story .proj-stat-desc { margin-top: 2px; font-size: 12.5px; line-height: 1.6; color: var(--text-2); }
+.proj-story .proj-stat-note { margin-top: 14px; }
+@media (max-width: 600px) {
+  .proj-stats { grid-template-columns: 1fr; }
+  .proj-stat { display: grid; grid-template-columns: 96px 1fr; column-gap: 12px; align-items: center; }
+  .proj-stat-num { grid-row: span 2; font-size: 28px; }
+  .proj-stat-title { margin-top: 0; }
+}
+
+/* 專案圖解 */
+.proj-story-list + .proj-diagram, .proj-diagram + .proj-story-list { margin-top: 20px; }
+.proj-diagram {
+  margin: 20px 0;
+  padding: 28px 24px;
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+/* 圖解一：版型整合 */
+.dg-merge { display: flex; align-items: center; gap: 16px; }
+.dg-panel { flex: 1; min-width: 0; }
+.dg-label { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--text-3); margin-bottom: 2px; }
+.dg-num { font-size: 28px; font-weight: 800; color: var(--text-1); line-height: 1.2; margin-bottom: 14px; }
+.dg-num small { font-size: 13px; font-weight: 500; color: var(--text-2); margin-left: 6px; }
+.dg-panel-after .dg-num { color: var(--primary-dark); }
+.dg-grid { display: grid; }
+.dg-grid i { display: block; aspect-ratio: 1; border-radius: 2px; }
+.dg-grid-before { grid-template-columns: repeat(14, 1fr); gap: 3px; }
+.dg-grid-before i { background: #cfcfcf; }
+.dg-grid-before i:nth-child(3n) { background: #b9b9b9; }
+.dg-grid-before i:nth-child(5n+1) { background: #dedede; border-radius: 50%; }
+.dg-grid-before i:nth-child(7n+2) { background: #a8a8a8; }
+.dg-grid-after { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.dg-grid-after i { background: var(--primary); border-radius: 4px; }
+.dg-grid-after i.v { background: linear-gradient(135deg, var(--primary) 50%, #7fdcca 50%); }
+.dg-legend { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; color: var(--text-2); }
+.dg-key { width: 10px; height: 10px; border-radius: 3px; background: var(--primary); }
+.dg-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dg-legend { column-gap: 14px; row-gap: 4px; }
+.dg-key.v { background: linear-gradient(135deg, var(--primary) 50%, #7fdcca 50%); }
+.dg-arrow {
+  width: 36px; height: 36px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary-light); color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+}
+.dg-arrow svg { width: 18px; height: 18px; }
+/* 圖解二：每週循環 */
+.dg-week { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; counter-reset: wk; }
+.dg-week li {
+  position: relative;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 16px 14px;
+  border-radius: var(--radius-m);
+  background: var(--bg);
+}
+.dg-week li:last-child { background: var(--primary-light); }
+.dg-day { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--primary-dark); }
+.dg-step { font-size: 14px; font-weight: 600; color: var(--text-1); line-height: 1.5; }
+.dg-who { margin-top: auto; font-size: 12px; color: var(--text-3); }
+.dg-loop {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 14px;
+  font-size: 13px; color: var(--text-2);
+}
+.dg-loop svg { width: 18px; height: 18px; color: var(--primary); }
+@media (max-width: 600px) {
+  .proj-diagram { padding: 22px 18px; }
+  .dg-merge { gap: 10px; }
+  .dg-num { font-size: 22px; margin-bottom: 10px; }
+  .dg-num small { display: block; margin-left: 0; font-size: 12px; }
+  .dg-grid-before { gap: 2px; }
+  .dg-grid-after { gap: 4px; }
+  .dg-arrow { width: 28px; height: 28px; }
+  .dg-arrow svg { width: 14px; height: 14px; }
+  .dg-legend { flex-wrap: wrap; font-size: 11px; }
+  .dg-week { grid-template-columns: 1fr; }
+}
+
 /* Image placeholders */
 .img-placeholder {
   background: #e2e2e2;

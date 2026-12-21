@@ -1017,6 +1017,47 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
   .proj-fig figcaption { font-size: 12px; }
 }
 
+/* 長截圖：頁面上只露出上半部，點開燈箱看完整 */
+.proj-fig-frame { position: relative; }
+.proj-fig.is-long .proj-fig-frame { max-height: 560px; overflow: hidden; border-radius: 24px; margin-bottom: 10px; }
+.proj-fig.is-long .proj-img { margin-bottom: 0; }
+.proj-fig.is-long .proj-fig-frame::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 88%);
+  pointer-events: none;
+}
+.proj-fig-more {
+  position: absolute; left: 50%; bottom: 16px; z-index: 1; transform: translateX(-50%);
+  padding: 6px 14px; border-radius: var(--radius-pill);
+  background: var(--primary-light); color: var(--primary-dark);
+  font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  pointer-events: none;
+}
+/* 圖解：分工 */
+.dg-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dg-role { padding: 16px; border-radius: var(--radius-m); background: var(--bg); }
+.dg-role-who { display: inline-block; margin-bottom: 10px; padding: 3px 12px; border-radius: var(--radius-pill); background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; }
+.dg-role.ai .dg-role-who { background: #7fdcca; color: var(--primary-deeper); }
+.dg-role ul { list-style: none; }
+.dg-role li { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.7; color: var(--text-2); }
+.dg-role li + li { margin-top: 4px; }
+.dg-role li::before { content: ''; position: absolute; left: 2px; top: .75em; width: 4px; height: 4px; border-radius: 50%; background: var(--text-3); }
+.dg-score { margin: 22px 6px 4px; }
+.dg-score-bar { display: flex; height: 10px; border-radius: 5px; background: #e3e3e3; overflow: hidden; }
+.dg-score-ai { background: #7fdcca; }
+.dg-score-me { background: var(--primary); }
+.dg-score-labels { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--text-2); }
+.dg-score-labels span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dg-score-labels span + span { color: var(--primary-dark); font-weight: 700; }
+.dg-score-labels i { width: 8px; height: 8px; border-radius: 50%; }
+.dg-score-labels .k-ai { background: #7fdcca; }
+.dg-score-labels .k-me { background: var(--primary); }
+@media (max-width: 600px) {
+  .proj-fig.is-long .proj-fig-frame { max-height: 420px; border-radius: 16px; }
+  .dg-split { grid-template-columns: 1fr; }
+  .dg-score-labels { font-size: 11px; }
+}
+
 /* 成果數字 */
 .proj-story p + .proj-story-list { margin-top: 10px; }
 .proj-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }

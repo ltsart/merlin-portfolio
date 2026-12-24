@@ -1531,6 +1531,38 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
 /* 長截圖：以寬度為主，在燈箱裡上下捲動 */
 .lightbox.is-long .lightbox-stage { justify-content: flex-start; }
 .lightbox.is-long .lightbox-img { width: min(100%, 1000px, var(--natural-w, 100%)); max-height: none; }
+/* 燈箱圖說：寬度最多 640px、置中，預設兩行，超過時顯示「…展開」 */
+.lightbox-caption {
+  --cap-lh: 26px;
+  display: flex;
+  width: 0; min-width: min(640px, 100%); /* 不把 figure 撐寬，寬度跟著圖片走，最多 640px */
+  margin: 0;
+  text-align: center;
+  font-size: 15px; line-height: var(--cap-lh);
+  color: rgba(255,255,255,.82);
+}
+.lightbox-caption[hidden] { display: none; }
+.lightbox-caption-text { display: block; flex: 1; min-width: 0; }
+.lightbox-caption.is-clamped .lightbox-caption-text { max-height: calc(var(--cap-lh) * 2); overflow: hidden; }
+.lightbox-caption.has-more.is-clamped .lightbox-caption-text::before { content: ''; float: right; height: calc(100% - var(--cap-lh)); }
+.lightbox-credit { width: 0; min-width: min(640px, 100%); margin: -8px 0 0; text-align: center; font-size: 13px; line-height: 20px; color: rgba(255,255,255,.55); }
+.lightbox-credit[hidden] { display: none; }
+@media (max-width: 600px) { .lightbox-credit { padding: 0 20px; } }
+.lightbox-more {
+  float: right; clear: both;
+  margin-left: 10px; padding: 0;
+  border: 0; background: none;
+  font: inherit; font-size: 14px; line-height: var(--cap-lh);
+  color: #7fdcca;
+  text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lightbox-caption:not(.is-clamped) .lightbox-more { float: none; }
+.lightbox-more:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+@media (hover: hover) { .lightbox-more:hover { color: #fff; } }
+/* 有圖說時，圖片讓出兩行圖說的高度 */
+.lightbox.has-caption .lightbox-img { max-height: calc(100vh - 178px - 66px); max-height: calc(100svh - 178px - 66px); }
+.lightbox.is-long.has-caption .lightbox-img { max-height: none; }
 .lightbox-count {
   margin: 0;
   font-size: 13px; line-height: 20px; letter-spacing: .12em;
@@ -1584,6 +1616,8 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
 @media (max-width: 600px) {
   .lightbox-stage { padding: 72px 0 96px; }
   .lightbox-img { max-height: calc(100svh - 196px); border-radius: 0; }
+  .lightbox.has-caption .lightbox-img { max-height: calc(100svh - 196px - 62px); }
+  .lightbox-caption { --cap-lh: 24px; font-size: 14px; padding: 0 20px; }
   .lightbox-close { top: 12px; right: 12px; }
   /* 手機：左右按鈕放在下方兩側，也可以左右滑動 */
   .lightbox-nav { top: auto; bottom: 20px; width: auto; padding: 0; }

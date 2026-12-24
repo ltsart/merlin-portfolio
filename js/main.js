@@ -301,6 +301,8 @@ document.addEventListener('DOMContentLoaded', () => {
         '<button class="lightbox-close" type="button" aria-label="關閉圖片檢視"><svg viewBox="0 0 40 40" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20 21.9446L11.4446 30.5C11.176 30.7686 10.8518 30.9029 10.4721 30.9029C10.0926 30.9029 9.7686 30.7686 9.49999 30.5C9.23138 30.2314 9.09708 29.9074 9.09708 29.5279C9.09708 29.1482 9.23138 28.824 9.49999 28.5554L18.0554 20L9.49999 11.4446C9.23138 11.176 9.09708 10.8518 9.09708 10.4721C9.09708 10.0926 9.23138 9.7686 9.49999 9.49999C9.7686 9.23138 10.0926 9.09708 10.4721 9.09708C10.8518 9.09708 11.176 9.23138 11.4446 9.49999L20 18.0554L28.5554 9.49999C28.824 9.23138 29.1482 9.09708 29.5279 9.09708C29.9074 9.09708 30.2314 9.23138 30.5 9.49999C30.7686 9.7686 30.9029 10.0926 30.9029 10.4721C30.9029 10.8518 30.7686 11.176 30.5 11.4446L21.9446 20L30.5 28.5554C30.7686 28.824 30.9029 29.1482 30.9029 29.5279C30.9029 29.9074 30.7686 30.2314 30.5 30.5C30.2314 30.7686 29.9074 30.9029 29.5279 30.9029C29.1482 30.9029 28.824 30.7686 28.5554 30.5L20 21.9446Z"/></svg></button>' +
         '<div class="lightbox-stage"><figure class="lightbox-figure">' +
           '<img class="lightbox-img" alt="">' +
+          '<figcaption class="lightbox-caption" hidden><span class="lightbox-caption-text"></span></figcaption>' +
+          '<p class="lightbox-credit" hidden></p>' +
           (total > 1 ? '<p class="lightbox-count" aria-live="polite"></p>' : '') +
         '</figure></div>' +
         (total > 1 ?
@@ -311,6 +313,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const fig = lb.querySelector('.lightbox-figure');
     const img = lb.querySelector('.lightbox-img');
     const countEl = lb.querySelector('.lightbox-count');
+    const capEl = lb.querySelector('.lightbox-caption');
+    const capText = lb.querySelector('.lightbox-caption-text');
+    // 「…展開／收合」按鈕放在圖說文字裡：收合時用浮動排版固定在第二行最後面
+    const moreBtn = document.createElement('button');
+    moreBtn.className = 'lightbox-more'; moreBtn.type = 'button';
+    // 每張圖的圖說：取頁面上同一個 figure 裡的 figcaption（沒有就不顯示）
+    // 版權標示（.proj-fig-credit）另外放一行，不算在兩行的範圍內
+    const creditEl = lb.querySelector('.lightbox-credit');
+    const capOf = i => {
+      const f = pageImgs[i].closest('figure'); const c = f && f.querySelector('figcaption');
+      if (!c) return { text: '', credit: '' };
+      const cl = c.cloneNode(true); const cr = cl.querySelector('.proj-fig-credit');
+      const credit = cr ? cr.textContent.trim() : ''; if (cr) cr.remove();
+      return { text: cl.innerHTML.trim(), credit };
+    };
+    // 圖說超過兩行才放「…展開」；圖片載入、視窗縮放後圖說寬度會變，要重新判斷
+    function updateMore() {
+      if (capEl.hidden || !capEl.classList.contains('is-clamped')) return;
+      if (moreBtn.parentNode) moreBtn.remove();
+      capEl.classList.remove('has-more');
+      if (capText.scrollHeight > capText.clientHeight + 2) { capText.insertBefore(moreBtn, capText.firstChild); capEl.classList.add('has-more'); }
+    }
+    function setCaption({ text: html, credit }) {
+      creditEl.textContent = credit; creditEl.hidden = !credit;
+      if (moreBtn.parentNode) moreBtn.remove();
+      capText.innerHTML = html;
+      capEl.hidden = !html;
+      lb.classList.toggle('has-caption', !!html);
+      capEl.classList.add('is-clamped');
+      capEl.classList.remove('has-more');
+      moreBtn.textContent = '…展開';
+      moreBtn.setAttribute('aria-expanded', 'false');
+      if (html) requestAnimationFrame(updateMore);
+    }
+    moreBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const opened = !capEl.classList.toggle('is-clamped');
+      // 展開時「收合」接在全文最後面；收合時回到第二行最後面
+      if (opened) capText.appendChild(moreBtn); else capText.insertBefore(moreBtn, capText.firstChild);
+      moreBtn.textContent = opened ? '收合' : '…展開';
+      moreBtn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    });
+    window.addEventListener('resize', () => { if (!lb.hidden) updateMore(); });
     const prevBtn = lb.querySelector('.lightbox-prev');
     const nextBtn = lb.querySelector('.lightbox-next');
     const closeBtn = lb.querySelector('.lightbox-close');
@@ -326,7 +371,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     function show(i) {
       idx = i;
-      img.onload = layout;
+      img.onload = () => { layout(); requestAnimationFrame(updateMore); };
+      setCaption(capOf(i));
       img.alt = pageImgs[i].alt;
       img.src = srcOf(i);
       if (img.complete) layout();
@@ -414,7 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 手機：點圖片以外的背景就關閉（桌機背景是左右切換區，不適用）
     lb.addEventListener('click', e => {
       if (!window.matchMedia('(max-width: 600px)').matches) return;
-      if (e.target.closest('.lightbox-img, .lightbox-count, button')) return;
+      if (e.target.closest('.lightbox-img, .lightbox-caption, .lightbox-credit, .lightbox-count, button')) return;
       close();
     });
     // 手機：左右滑動切換（上下滑留給長截圖捲動）

@@ -362,7 +362,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let idx = -1, lastFocus = null;
 
     const srcOf = i => pageImgs[i].currentSrc || pageImgs[i].src;
-    const preload = i => { if (i >= 0 && i < total) { const p = new Image(); p.src = srcOf(i); } };
+    // 內文用較小的圖，燈箱另外載入 data-full 的大圖
+    const fullOf = i => pageImgs[i].dataset.full || srcOf(i);
+    const preload = i => { if (i >= 0 && i < total) { const p = new Image(); p.src = fullOf(i); } };
     function layout() {
       const long = img.naturalWidth && img.naturalHeight / img.naturalWidth > LONG_RATIO;
       lb.classList.toggle('is-long', !!long);
@@ -376,6 +378,12 @@ document.addEventListener('DOMContentLoaded', () => {
       img.alt = pageImgs[i].alt;
       img.src = srcOf(i);
       if (img.complete) layout();
+      const full = pageImgs[i].dataset.full;
+      if (full) {
+        const p = new Image();
+        p.onload = () => { if (idx === i) img.src = full; };
+        p.src = full;
+      }
       if (countEl) countEl.textContent = (i + 1) + ' / ' + total;
       if (prevBtn) { prevBtn.disabled = i === 0; nextBtn.disabled = i === total - 1; }
       lb.scrollTop = 0;

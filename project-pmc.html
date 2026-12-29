@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=202612290331">
+  <link rel="stylesheet" href="css/main.css?v=202612290642">
 </head>
 <body>
 <nav class="site-nav">
@@ -41,12 +41,16 @@
     <div class="proj-story">
       <section class="proj-story-sec reveal">
         <h2 class="proj-story-heading">背景與挑戰</h2>
-        <p>PMC 希望推出一套中小型工廠買了就能使用的生產管理系統。困難在於台灣工廠的樣貌差異很大：規模有大有小，生產的產品、廠房格局與產線數量也各不相同。系統的主要使用者是工廠的品管人員、主管與現場操作員，他們多半在光線偏暗的廠房裡查看數據。</p>
-        <p>資訊架構由 PMC 提供，第一階段的任務是從零建立視覺風格，並完成首頁的智慧儀表板。設計開始之前，得先跨過領域知識的門檻：時間稼動率、性能稼動率、良品率、準交率，每項指標都要先弄懂，才知道該如何呈現。</p>
+        <p>PMC 希望推出一套中小型工廠買了就能使用的生產管理系統，使用者是工廠的品管人員、主管與現場操作員。資訊架構由 PMC 提供，第一階段要從零建立視覺風格，並完成首頁的智慧儀表板。</p>
+        <ul class="proj-story-list">
+          <li><strong>工廠條件差異大：</strong>規模、產品、廠房格局與產線數量各不相同，系統需通用</li>
+          <li><strong>領域知識門檻：</strong>稼動率、良品率、準交率等指標，要先弄懂才知道如何呈現</li>
+          <li><strong>昏暗的使用環境：</strong>廠房光線偏暗，介面需避免刺眼並維持數據辨識度</li>
+        </ul>
       </section>
       <section class="proj-story-sec reveal">
         <h2 class="proj-story-heading">以使用環境決定視覺方向</h2>
-        <p>PMC 提供的資料顯示，使用者大多在昏暗的廠房中觀看畫面，淺色介面容易造成眩目，因此風格提案一開始就以深色模式為基礎。客戶另外希望介面風格不要太快過時，我們便選擇帶有實驗性質與未來感的 Neumorphism 作為發展方向，客戶也相當喜歡。實際運用時，Neumorphism 只用在卡片區塊與進度條的凹槽，其餘元素維持扁平。</p>
+        <p>淺色介面在昏暗的廠房中容易造成眩目，因此風格提案一開始就以深色模式為基礎。客戶另外希望風格不要太快過時，我們便選擇帶有實驗性質與未來感的 Neumorphism，並只用在卡片區塊與進度條的凹槽，其餘元素維持扁平。</p>
         <figure class="proj-fig is-long reveal">
           <div class="proj-fig-frame"><img class="proj-img full" src="assets/project_img_pmc_05.webp" data-full="assets/full/project_img_pmc_05.webp" alt="單一產線頁全頁" loading="lazy"><span class="proj-fig-more">點擊圖片檢視完整頁面</span></div>
           <figcaption>單一產線頁：卡片區塊與狀態分布進度條採用凹槽效果</figcaption>
@@ -54,7 +58,7 @@
       </section>
       <section class="proj-story-sec reveal">
         <h2 class="proj-story-heading">為不同工廠保留調整空間</h2>
-        <p>既然每家工廠都不一樣，設計上就得預留調整的空間。廠房平面圖是最直接的例子：平面圖可以拖曳、縮放，機台位置能依各廠配置設定，點擊機台後，資訊卡會依所在位置向上、下、左、右展開。我也整理了平面圖的繪製風格與圖層結構，PMC 日後為新客戶建置時，可以依同一套風格重新繪製。</p>
+        <p>既然每家工廠都不一樣，設計上就得預留調整的空間。廠房平面圖可以拖曳、縮放，機台位置能依各廠配置設定，點擊機台後，資訊卡會依位置向四個方向展開；我也整理了平面圖的繪製風格與圖層結構，讓 PMC 日後能為新客戶重新繪製。</p>
         <figure class="proj-fig reveal">
           <img class="proj-img full" src="assets/project_img_pmc_08.webp" alt="點擊機台後展開資訊卡" loading="lazy">
           <figcaption>點擊機台後展開資訊卡，可再前往單機資訊</figcaption>
@@ -63,7 +67,7 @@
           <img class="proj-img full" src="assets/project_img_pmc_09.webp" data-full="assets/full/project_img_pmc_09.webp" alt="工廠平面圖繪製風格與圖層結構" loading="lazy">
           <figcaption>平面圖的繪製風格與圖層結構</figcaption>
         </figure>
-        <p>導覽採用相同的思路。系統之後會陸續加入刀具管理、工單管理、智慧排程等模組，選單因此採用 Mega menu，一次收納所有功能；面對不同客戶，PMC 只需移除用不到的選項。</p>
+        <p>導覽採用相同的思路：選單以 Mega menu 收納刀具管理、工單管理、智慧排程等所有模組，面對不同客戶，PMC 只需移除用不到的選項。</p>
         <figure class="proj-fig reveal">
           <img class="proj-img full" src="assets/project_img_pmc_07.webp" alt="Mega menu 展開狀態" loading="lazy">
           <figcaption>Mega menu 展開狀態</figcaption>
@@ -71,7 +75,19 @@
       </section>
       <section class="proj-story-sec reveal">
         <h2 class="proj-story-heading">從客戶回饋補足領域理解</h2>
-        <p>專有名詞先自行查找資料學習，真的不懂再請 PMC 說明。即使如此，初版提案仍因理解上的落差，收到不少修正建議。首頁儀表板就是一例：OEE 由時間稼動率、性能稼動率與良品率推算而來，準交率則是附帶的參考數值，初版的排列並未表達這層關係。調整後，OEE 與三項指標之間加上冒號，準交率以分隔線隔開，讓版面本身就能說明指標之間的關係。</p>
+        <p>專有名詞先自行查找資料學習，真的不懂再請 PMC 說明。即使如此，初版提案仍因理解上的落差收到不少修正建議。首頁儀表板就是一例：初版的排列沒有表達出指標之間的關係，經 PMC 提醒後調整如下：</p>
+        <figure class="proj-diagram reveal" aria-label="OEE 與各項指標的關係：OEE 由時間稼動率、性能稼動率與良品率推算而來，準交率為附帶參考">
+          <div class="dg-formula">
+            <div class="dg-f-item oee"><b>OEE</b><span>整體設備效率</span></div>
+            <span class="dg-f-colon" aria-hidden="true">:</span>
+            <div class="dg-f-item t1"><b>時間稼動率</b></div>
+            <div class="dg-f-item t2"><b>性能稼動率</b></div>
+            <div class="dg-f-item t3"><b>良品率</b></div>
+            <span class="dg-f-sep" aria-hidden="true"></span>
+            <div class="dg-f-item t4"><b>準交率</b><span>附帶參考</span></div>
+          </div>
+          <p class="dg-foot">冒號表示 OEE 由三項指標推算而來；分隔線將附帶參考的準交率與其他指標區隔</p>
+        </figure>
         <figure class="proj-fig is-long reveal">
           <div class="proj-fig-frame"><img class="proj-img full" src="assets/project_img_pmc_04.webp" data-full="assets/full/project_img_pmc_04.webp" alt="整場儀表板全頁" loading="lazy"><span class="proj-fig-more">點擊圖片檢視完整頁面</span></div>
           <figcaption>整場儀表板：OEE 與三項指標以冒號連結，準交率以分隔線區隔</figcaption>
@@ -79,8 +95,15 @@
       </section>
       <section class="proj-story-sec reveal">
         <h2 class="proj-story-heading">設計系統與收尾</h2>
-        <p>專案後期，原本支援的設計師退出，由我和一位實習生完成剩下的工作。我負責整理設計系統並把關使用方式；實習生將風格與元件套用到各個頁面，並補上資訊卡展開方向、空狀態等例外情境的示意。規範除了色彩、字體、按鈕與圖示等基礎樣式，也涵蓋螢幕寬度大於或小於 1280 時的版面配置、多張卡片收合後的呈現，以及平面圖的圖層結構，讓開發與 PMC 後續擴充時有依據可循。</p>
-        <p>配色以機台狀態燈號為基底：運轉綠、待機黃、警報紅、停機灰。這組顏色依 PMC 指定，也符合多數工廠對燈號的直覺，其餘指標的配色再從這個基礎延伸。</p>
+        <p>專案後期，原本支援的設計師退出，由我和一位實習生完成剩下的工作：</p>
+        <figure class="proj-diagram reveal" aria-label="專案後期的分工">
+          <div class="dg-split">
+            <div class="dg-role"><div class="dg-role-who">我</div><ul><li>整理設計系統，把關元件的使用方式</li><li>時程規劃、客戶溝通與開發進度追蹤</li></ul></div>
+            <div class="dg-role ai"><div class="dg-role-who">實習生</div><ul><li>將風格與元件套用到各頁面</li><li>補上資訊卡展開方向、空狀態等例外情境</li></ul></div>
+          </div>
+        </figure>
+        <p>規範除了色彩、字體、按鈕與圖示等基礎樣式，也涵蓋螢幕寬度大於或小於 1280 時的版面配置、多張卡片收合後的呈現，以及平面圖的圖層結構，讓開發與 PMC 後續擴充時有依據可循。</p>
+        <p>配色以 PMC 指定的機台狀態燈號為基底：運轉綠、待機黃、警報紅、停機灰，符合多數工廠對燈號的直覺。</p>
         <figure class="proj-fig reveal">
           <img class="proj-img full" src="assets/project_img_pmc_10.webp" alt="色彩規範" loading="lazy">
           <figcaption>色彩規範：狀態燈號與各項指標的配色</figcaption>
@@ -92,7 +115,7 @@
       </section>
       <section class="proj-story-sec reveal">
         <h2 class="proj-story-heading">成果</h2>
-        <p>第一階段歷時約 3 到 4 個月完成，這也是我第一次擔任 PM。開發由外部廠商負責，實作結果一度與設計稿落差不小；我以試算表逐項列出待修正項目，與廠商追蹤到修正完成，最終通過 PMC 驗收。</p>
+        <p>第一階段歷時約 3 到 4 個月完成，這也是我第一次擔任 PM。外部廠商的實作一度與設計稿落差不小，我以試算表逐項列出待修正項目，追蹤到修正完成，最終通過 PMC 驗收。</p>
         <p>PMC 之後以 SKYTIC 品牌正式販售這套系統，盈錫精密是導入的工廠之一；第二階段的排程功能由公司其他團隊接手，視覺上沿用第一階段建立的風格。</p>
       </section>
     </div>
@@ -129,6 +152,6 @@
     </div>
   </div>
 </div>
-<script src="js/main.js?v=202612290331"></script>
+<script src="js/main.js?v=202612290642"></script>
 </body>
 </html>

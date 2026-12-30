@@ -2103,3 +2103,6 @@ html.theme-switching .theme-toggle .tt-ic { transition: opacity .3s var(--ease),
   .back-to-top:hover { transform: translateY(-5px); }
 }
 @media (max-width: 600px) { .back-btn { transition-duration: .2s, .2s, .35s; transition-timing-function: ease, ease, cubic-bezier(.4,0,.2,1); } }
+
+/* 深色模式：毛玻璃底色與頁面背景同色，第一畫面看不到色塊（與淺色模式一致）；捲到圖片上時才透出毛玻璃 */
+html[data-theme="dark"] { --glass: rgba(18,20,19,.72); --glass-border: rgba(255,255,255,0); }

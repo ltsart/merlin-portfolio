@@ -1775,3 +1775,16 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
 .modal-copy:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 @media (hover: hover) { .modal-copy:hover { color: var(--primary); background: var(--primary-light); } }
 @keyframes copy-pop { 0% { transform: scale(.5); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+/* 首頁 Hero：職稱＋定位 */
+.hero-text h1 .hero-hi { font-size: 26px; font-weight: 700; letter-spacing: 0; line-height: 1.4; margin-bottom: 6px; color: var(--primary-dark); }
+.hero-text h1 { margin-bottom: 20px; }
+.hero-lead { font-size: 19px; line-height: 1.7; color: var(--text-2); margin: 0; max-width: 460px; }
+@media (max-width: 960px) {
+  .hero-text h1 .hero-hi { font-size: 22px; }
+  .hero-lead { font-size: 17px; }
+}
+@media (max-width: 600px) {
+  .hero-text h1 .hero-hi { font-size: 18px; }
+  .hero-lead { font-size: 16px; margin: 0 auto; }
+}

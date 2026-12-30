@@ -705,3 +705,33 @@ document.querySelectorAll('.comments-prev, .comments-next').forEach(btn => {
   btn.addEventListener('click', () => { btn.classList.remove('is-ripple'); void btn.offsetWidth; btn.classList.add('is-ripple'); });
   btn.addEventListener('animationend', () => btn.classList.remove('is-ripple'));
 });
+
+// 首頁清單：滑動的圓角底
+(function () {
+  const list = document.querySelector('.proj-list');
+  if (!list || !window.matchMedia('(hover: hover) and (min-width: 601px)').matches) return;
+  const cards = [...list.querySelectorAll('.proj-card-l')];
+  if (!cards.length) return;
+  const hl = document.createElement('div');
+  hl.className = 'proj-list-hl';
+  list.prepend(hl);
+  list.classList.add('has-hl');
+  let shown = false;
+  function moveTo(card) {
+    const y = card.offsetTop + 4, h = card.offsetHeight - 8;
+    if (!shown) {
+      hl.classList.add('no-anim');
+      hl.style.transform = 'translateY(' + y + 'px)';
+      hl.style.height = h + 'px';
+      void hl.offsetWidth;
+      hl.classList.remove('no-anim');
+      shown = true;
+    } else {
+      hl.style.transform = 'translateY(' + y + 'px)';
+      hl.style.height = h + 'px';
+    }
+    hl.style.opacity = '1';
+  }
+  cards.forEach(c => c.addEventListener('mouseenter', () => moveTo(c)));
+  list.addEventListener('mouseleave', () => { hl.style.opacity = '0'; shown = false; });
+})();

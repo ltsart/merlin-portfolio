@@ -1959,3 +1959,52 @@ html:not([data-theme="dark"]) .proj-m-arrow-btn { background: #dcf1eb; }
 @media (hover: hover) {
   .comments-nav-btn:hover:not(:disabled):not(:active) { transform: scale(1.08); }
 }
+
+/* 首頁橫式專案列表：清單式，列與列之間用細線分隔，封面圖帶柔和陰影 */
+.proj-list { gap: 0; }
+.proj-card-l {
+  border-radius: 0;
+  padding: 28px 12px;
+  border-top: 1px solid var(--border);
+  transition: background var(--t), border-color .4s cubic-bezier(.22,1,.36,1);
+}
+.proj-card-l:last-child { border-bottom: 1px solid var(--border); }
+.proj-card-l::after { display: none; }
+.proj-l-img { box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.proj-l-arrow-wrap { width: 48px; height: 48px; background: var(--primary-light); }
+.proj-l-arrow-icon { color: var(--primary); }
+/* 滑過：分隔線內側浮出一塊圓角底（不貼齊分隔線），箭頭圓底變實心綠（箭頭推進沿用全站設定） */
+.proj-card-l { isolation: isolate; }
+.proj-card-l::before {
+  content: ''; position: absolute; inset: 4px -8px; z-index: -1;
+  border-radius: var(--radius-l); background: var(--card);
+  opacity: 0; transform: scale(.98);
+  transition: opacity .25s var(--ease), transform .25s var(--ease);
+  pointer-events: none;
+}
+.proj-card-l:hover { background: transparent; }
+.proj-card-l:hover::before { opacity: 1; transform: none; }
+/* 浮出圓角底時，這一列上下的分隔線一起淡出 */
+.proj-card-l:hover,
+.proj-card-l:hover + .proj-card-l { border-top-color: transparent; }
+.proj-card-l:hover:last-child { border-bottom-color: transparent; }
+.proj-card-l:hover .proj-l-arrow-wrap { background: var(--primary); }
+html[data-theme="dark"] .proj-l-img { box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 6px 18px rgba(0,0,0,.4); }
+@media (max-width: 600px) {
+  .proj-card-l { padding: 16px 4px; }
+  .proj-card-l::before { inset: 2px -6px; }
+  .proj-l-arrow-wrap { width: 32px; height: 32px; }
+}
+
+/* 首頁清單：桌機用同一塊圓角底在列與列之間滑動（由 main.js 控制），切換更流暢 */
+.proj-list.has-hl { position: relative; }
+.proj-list.has-hl .proj-card-l::before { display: none; }
+.proj-list-hl {
+  position: absolute; left: -8px; right: -8px; top: 0; height: 0; z-index: -1;
+  border-radius: var(--radius-l); background: var(--card);
+  opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.22,1,.36,1), height .45s cubic-bezier(.22,1,.36,1), opacity .35s var(--ease);
+}
+.proj-list-hl.no-anim { transition: opacity .35s var(--ease); }
+.proj-list.has-hl { isolation: isolate; }
+.proj-list.has-hl .proj-card-l { isolation: auto; }

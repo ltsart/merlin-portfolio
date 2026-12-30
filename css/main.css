@@ -1676,3 +1676,102 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
 @media (prefers-reduced-motion: reduce) {
   .lightbox, .lightbox-img, .lightbox-figure { transition: none; }
 }
+
+/* ============================================================
+   微動態（互動元件）
+   ============================================================ */
+@keyframes arrow-push {
+  0%     { transform: translateX(0);     animation-timing-function: cubic-bezier(.5,0,.9,.5); }
+  45%    { transform: translateX(170%); }
+  45.01% { transform: translateX(-170%); animation-timing-function: cubic-bezier(.1,.5,.3,1); }
+  100%   { transform: translateX(0); }
+}
+
+@keyframes arrow-lift {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-5px); }
+  70%  { transform: translateY(1px); }
+  100% { transform: translateY(0); }
+}
+.proj-m-arrow-btn, .proj-link-arrow, .proj-l-arrow-wrap { overflow: hidden; }
+
+/* 按鈕：按下縮一點再彈回（桌機 :active、手機 .is-pressed） */
+.btn-contact, .btn-outline, .back-btn, .back-to-top { -webkit-tap-highlight-color: transparent; }
+.btn-contact { transition: background var(--t), gap var(--t), transform .16s var(--ease); }
+.btn-outline { transition: background var(--t), color var(--t), transform .16s var(--ease); }
+.btn-outline svg { transition: transform .25s var(--ease); }
+.back-btn .back-icon { transition: transform .25s var(--ease); }
+.btn-contact:active, .btn-contact.is-pressed,
+.btn-outline:active, .btn-outline.is-pressed,
+.back-btn:active, .back-btn.is-pressed { transform: scale(.96); }
+.back-to-top:active, .back-to-top.is-pressed { transform: scale(.92); }
+
+/* 導覽列：底線從左邊長出來，目前頁面常駐 */
+.site-nav .nav-link {
+  padding: 4px 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: color var(--t), background-size .28s var(--ease);
+}
+.site-nav .nav-link.active { background-size: 100% 1.5px; }
+
+@media (hover: hover) {
+  .proj-card-m:hover .proj-m-arrow-btn svg,
+  .proj-link-card:hover .proj-link-arrow svg,
+  .proj-card-l:hover .proj-l-arrow-icon { animation: arrow-push .55s linear; }
+  .btn-outline:hover svg { transform: translateX(3px); }
+  .back-btn:hover .back-icon { transform: translateX(-3px); }
+  .back-to-top:hover svg { animation: arrow-lift .5s var(--ease); }
+  .site-nav .nav-link:hover { background-size: 100% 1.5px; }
+}
+
+/* 聯絡視窗：內容依序淡入 */
+.modal-title, .modal-items > * { opacity: 0; transform: translateY(8px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.modal-overlay.open .modal-title,
+.modal-overlay.open .modal-items > * { opacity: 1; transform: none; }
+.modal-overlay.open .modal-title { transition-delay: .06s; }
+.modal-overlay.open .modal-items > :nth-child(1) { transition-delay: .12s; }
+.modal-overlay.open .modal-items > :nth-child(2) { transition-delay: .16s; }
+.modal-overlay.open .modal-items > :nth-child(3) { transition-delay: .20s; }
+.modal-overlay.open .modal-items > :nth-child(4) { transition-delay: .24s; }
+.modal-overlay.open .modal-items > :nth-child(5) { transition-delay: .28s; }
+
+/* 系統開啟「減少動態效果」時不播 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+
+/* 燈箱：左右切換區上下各留 96px，避開右上角關閉鈕；關閉鈕感應範圍外擴 */
+@media (min-width: 601px) {
+  .lightbox-nav { top: 96px; bottom: 96px; }
+}
+.lightbox-close::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
+
+/* 聯絡視窗：信箱後方的複製按鈕（由 main.js 加入） */
+.modal-row { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
+.modal-row .modal-item { margin-bottom: 0; }
+.modal-copy {
+  position: relative;
+  width: 32px; height: 32px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 50%; background: none; padding: 0;
+  color: var(--text-3); cursor: pointer;
+  transition: color var(--t), background var(--t), transform .16s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.modal-copy svg { width: 18px; height: 18px; fill: currentColor; }
+.modal-copy .ic-check { display: none; }
+.modal-copy.is-copied { color: var(--primary); }
+.modal-copy.is-copied .ic-copy { display: none; }
+.modal-copy.is-copied .ic-check { display: block; animation: copy-pop .3s var(--ease); }
+.modal-copy:active, .modal-copy.is-pressed { transform: scale(.9); }
+.modal-copy-tip {
+  position: absolute; left: 50%; bottom: calc(100% + 6px);
+  transform: translate(-50%, 4px); opacity: 0; pointer-events: none;
+  padding: 4px 10px; border-radius: var(--radius-pill);
+  background: var(--text-1); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap;
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+.modal-copy.is-copied .modal-copy-tip { opacity: 1; transform: translate(-50%, 0); }
+.modal-copy:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (hover: hover) { .modal-copy:hover { color: var(--primary); background: var(--primary-light); } }
+@keyframes copy-pop { 0% { transform: scale(.5); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }

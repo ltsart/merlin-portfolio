@@ -527,3 +527,53 @@ document.addEventListener('DOMContentLoaded', () => {
   })();
 
 });
+
+// 微動態：按鈕的手機按壓回饋
+(function () {
+  document.querySelectorAll('.btn-contact, .btn-outline, .back-btn, .back-to-top').forEach(btn => {
+    btn.addEventListener('touchstart', () => btn.classList.add('is-pressed'), { passive: true });
+    btn.addEventListener('touchend',   () => btn.classList.remove('is-pressed'));
+    btn.addEventListener('touchcancel',() => btn.classList.remove('is-pressed'));
+  });
+})();
+
+// 聯絡視窗：信箱後方加複製按鈕
+(function () {
+  const mail = document.querySelector('.modal-items a.modal-item[href^="mailto:"]');
+  if (!mail) return;
+  const addr = mail.getAttribute('href').replace(/^mailto:/, '');
+  const row = document.createElement('div');
+  row.className = 'modal-row';
+  mail.parentNode.insertBefore(row, mail);
+  row.appendChild(mail);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'modal-copy';
+  btn.setAttribute('aria-label', '複製信箱');
+  btn.innerHTML =
+    '<svg class="ic-copy" viewBox="0 -960 960 960" aria-hidden="true"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg>' +
+    '<svg class="ic-check" viewBox="0 -960 960 960" aria-hidden="true"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>' +
+    '<span class="modal-copy-tip" role="status">已複製</span>';
+  row.appendChild(btn);
+  let timer;
+  function done() {
+    btn.classList.add('is-copied');
+    clearTimeout(timer);
+    timer = setTimeout(() => btn.classList.remove('is-copied'), 1600);
+  }
+  function fallback() {
+    const ta = document.createElement('textarea');
+    ta.value = addr; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    ta.remove();
+  }
+  btn.addEventListener('click', () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(addr).then(done, fallback);
+    } else fallback();
+  });
+  btn.addEventListener('touchstart', () => btn.classList.add('is-pressed'), { passive: true });
+  btn.addEventListener('touchend',   () => btn.classList.remove('is-pressed'));
+  btn.addEventListener('touchcancel',() => btn.classList.remove('is-pressed'));
+})();

@@ -923,6 +923,8 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
 /* 內文圖＋圖說 */
 .proj-fig { margin: 20px 0 0; }
 .proj-fig .proj-img { margin-bottom: 10px; }
+/* 白底介面截圖：加細框，避免與頁面背景融在一起 */
+.proj-fig.is-screen .proj-img { box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 6px 20px rgba(0,0,0,.05); }
 .proj-fig figcaption { font-size: 13px; line-height: 1.6; color: var(--text-3); text-align: center; }
 .proj-fig-credit { display: block; margin-top: 2px; font-size: 12px; color: var(--text-3); opacity: .85; }
 .proj-story-list + .proj-fig, .proj-story p + .proj-fig, .proj-story-list + .proj-story-list { margin-top: 20px; }
@@ -1555,6 +1557,16 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
   transition: transform .25s var(--ease);
 }
 .lightbox.open .lightbox-img { transform: none; }
+/* 點擊放大：桌機限定，放大後可拖曳平移 */
+@media (hover: hover) {
+  .lightbox.can-zoom .lightbox-img { cursor: zoom-in; }
+  .lightbox.is-zoomed .lightbox-img { cursor: grab; }
+  .lightbox.is-zoomed.is-dragging .lightbox-img { cursor: grabbing; }
+}
+.lightbox.is-zoomed { overflow: auto; }
+.lightbox.is-zoomed .lightbox-stage { width: max-content; min-width: 100%; }
+.lightbox.is-zoomed.open .lightbox-figure .lightbox-img { max-width: none; max-height: none; width: var(--zoom-w); height: auto; user-select: none; }
+.lightbox.is-zoomed .lightbox-caption, .lightbox.is-zoomed .lightbox-credit, .lightbox.is-zoomed .lightbox-count, .lightbox.is-zoomed .lightbox-nav { display: none; }
 /* 長截圖：以寬度為主，在燈箱裡上下捲動 */
 .lightbox.is-long .lightbox-stage { justify-content: flex-start; }
 .lightbox.is-long .lightbox-img { width: min(100%, 1000px, var(--natural-w, 100%)); max-height: none; }
@@ -1590,6 +1602,13 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
 /* 有圖說時，圖片讓出兩行圖說的高度 */
 .lightbox.has-caption .lightbox-img { max-height: calc(100vh - 178px - 66px); max-height: calc(100svh - 178px - 66px); }
 .lightbox.is-long.has-caption .lightbox-img { max-height: none; }
+/* 桌機：圖片盡量放大，但整張留在一個畫面內，不用上下捲（長截圖除外） */
+@media (min-width: 601px) {
+  .lightbox-stage { padding: 24px 128px 20px; }
+  .lightbox:not(.is-long) .lightbox-figure .lightbox-img { max-height: calc(100vh - 44px); max-height: calc(100svh - 44px); }
+  .lightbox.has-caption:not(.is-long) .lightbox-figure .lightbox-img { max-height: calc(100vh - 44px - 74px); max-height: calc(100svh - 44px - 74px); }
+}
+
 .lightbox-count {
   margin: 0;
   font-size: 13px; line-height: 20px; letter-spacing: .12em;

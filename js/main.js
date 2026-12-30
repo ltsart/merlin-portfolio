@@ -365,14 +365,59 @@ document.addEventListener('DOMContentLoaded', () => {
     // 內文用較小的圖，燈箱另外載入 data-full 的大圖
     const fullOf = i => pageImgs[i].dataset.full || srcOf(i);
     const preload = i => { if (i >= 0 && i < total) { const p = new Image(); p.src = fullOf(i); } };
+    // 桌機：圖片縮小顯示時可以點擊放大，放大後可拖曳平移，再點一下縮回
+    let zoomed = false, drag = null, dragMoved = false;
+    const hoverable = window.matchMedia('(hover: hover)');
+    const canZoom = () => hoverable.matches && !lb.classList.contains('is-long') &&
+      img.naturalWidth > 0 && img.naturalWidth > img.getBoundingClientRect().width * 1.15;
+    function updateZoomable() { lb.classList.toggle('can-zoom', !zoomed && canZoom()); }
+    function setZoom(on, ev) {
+      if (on) {
+        const r = img.getBoundingClientRect();
+        const fx = ev ? (ev.clientX - r.left) / r.width : .5, fy = ev ? (ev.clientY - r.top) / r.height : .5;
+        img.style.setProperty('--zoom-w', Math.min(img.naturalWidth, Math.round(r.width * 2)) + 'px');
+        lb.classList.add('is-zoomed'); zoomed = true;
+        // 放大後讓點擊的位置維持在游標下方
+        const r2 = img.getBoundingClientRect();
+        lb.scrollLeft += r2.left + fx * r2.width - (ev ? ev.clientX : window.innerWidth / 2);
+        lb.scrollTop += r2.top + fy * r2.height - (ev ? ev.clientY : window.innerHeight / 2);
+      } else {
+        if (!zoomed) { updateZoomable(); return; }
+        lb.classList.remove('is-zoomed'); zoomed = false;
+        lb.scrollLeft = 0; lb.scrollTop = 0;
+      }
+      updateZoomable();
+    }
+    img.draggable = false;
+    img.addEventListener('click', e => {
+      if (zoomed) { if (!dragMoved) setZoom(false); }
+      else if (lb.classList.contains('can-zoom')) setZoom(true, e);
+    });
+    img.addEventListener('mousedown', e => {
+      if (!zoomed || e.button !== 0) return;
+      e.preventDefault();
+      drag = { x: e.clientX, y: e.clientY, sl: lb.scrollLeft, st: lb.scrollTop }; dragMoved = false;
+    });
+    window.addEventListener('mousemove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!dragMoved && Math.abs(dx) + Math.abs(dy) > 4) { dragMoved = true; lb.classList.add('is-dragging'); }
+      if (dragMoved) { lb.scrollLeft = drag.sl - dx; lb.scrollTop = drag.st - dy; }
+    });
+    window.addEventListener('mouseup', () => { if (drag) { drag = null; lb.classList.remove('is-dragging'); } });
+    window.addEventListener('resize', () => { if (!lb.hidden) updateZoomable(); });
+
     function layout() {
       const long = img.naturalWidth && img.naturalHeight / img.naturalWidth > LONG_RATIO;
       lb.classList.toggle('is-long', !!long);
       // 長截圖以「畫面寬、1000px、原圖寬」三者最小值顯示，不放大到糊掉
       img.style.setProperty('--natural-w', img.naturalWidth ? img.naturalWidth + 'px' : '100%');
+      if (img.naturalWidth) img.style.setProperty('--ratio', (img.naturalHeight / img.naturalWidth).toFixed(4));
+      requestAnimationFrame(updateZoomable);
     }
     function show(i) {
       idx = i;
+      setZoom(false);
       img.onload = () => { layout(); requestAnimationFrame(updateMore); };
       setCaption(capOf(i));
       img.alt = pageImgs[i].alt;
@@ -421,6 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function close() {
       if (lb.hidden) return;
       lb.classList.remove('open');
+      setZoom(false);
       lockPage(false);
       // 關閉後停在「最後看的那張圖」，可以接著往下看
       const target = pageImgs[idx];
@@ -454,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.addEventListener('keydown', e => {
       if (lb.hidden) return;
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape') { if (zoomed) setZoom(false); else close(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
       else if (e.key === 'Tab') {

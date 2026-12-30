@@ -610,11 +610,13 @@ document.addEventListener('DOMContentLoaded', () => {
     b.addEventListener('click', () => {
       const next = current() === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('theme', next); } catch (e) {}
+      b.classList.remove('is-flipping'); void b.offsetWidth; b.classList.add('is-flipping');
       apply(next, true);
     });
     b.addEventListener('touchstart', () => b.classList.add('is-pressed'), { passive: true });
     b.addEventListener('touchend',   () => b.classList.remove('is-pressed'));
     b.addEventListener('touchcancel',() => b.classList.remove('is-pressed'));
+    b.addEventListener('animationend', () => b.classList.remove('is-flipping'));
     btns.push(b);
     return b;
   }

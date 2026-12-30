@@ -2011,3 +2011,95 @@ html[data-theme="dark"] .proj-l-img { box-shadow: 0 0 0 1px rgba(255,255,255,.08
 
 /* 專案頁內嵌影片 */
 .proj-video { display: block; width: 100%; height: auto; border-radius: var(--radius-m); background: var(--surface); }
+
+/* 切換開關的軌道改為半透明，讓導覽列的毛玻璃質感透出來 */
+.theme-toggle { background: rgba(90,100,96,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 1px 2px rgba(0,0,0,.06); }
+html[data-theme="dark"] .theme-toggle { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.theme-toggle .tt-ic { fill: rgba(60,66,64,.55); }
+html[data-theme="dark"] .theme-toggle .tt-ic { fill: rgba(236,236,236,.5); }
+@media (hover: hover) {
+  .theme-toggle:hover { background: rgba(90,100,96,.18); }
+  html[data-theme="dark"] .theme-toggle:hover { background: rgba(255,255,255,.13); }
+}
+
+/* 切換開關：滑塊用彈簧曲線滑動，途中拉長、抵達時微微回彈（Q 彈感） */
+.theme-toggle .tt-knob { transition: transform .55s cubic-bezier(.34,1.56,.64,1), background .35s var(--ease), width .2s var(--ease); transform-origin: center; }
+.theme-toggle .tt-knob svg { transition: opacity .3s var(--ease), transform .55s cubic-bezier(.34,1.56,.64,1); }
+.theme-toggle .tt-ic { transition: opacity .3s var(--ease), transform .45s cubic-bezier(.34,1.56,.64,1); }
+.theme-toggle.is-flipping .tt-knob { animation: tt-squash .55s cubic-bezier(.3,.7,.4,1); }
+@keyframes tt-squash {
+  0%   { scale: 1 1; }
+  30%  { scale: 1.28 .86; }
+  60%  { scale: .94 1.06; }
+  80%  { scale: 1.03 .98; }
+  100% { scale: 1 1; }
+}
+/* 被滑塊蓋住的一側圖示稍微縮小，露出的一側輕輕彈出 */
+.theme-toggle .tt-sun { opacity: 0; transform: scale(.6); }
+html[data-theme="dark"] .theme-toggle .tt-sun { opacity: 1; transform: none; }
+html[data-theme="dark"] .theme-toggle .tt-moon { opacity: 0; transform: scale(.6); }
+/* 切換主題時全站的顏色過渡規則不要蓋掉開關本身的動態 */
+html.theme-switching .theme-toggle .tt-knob { transition: transform .55s cubic-bezier(.34,1.56,.64,1), background .35s var(--ease) !important; }
+html.theme-switching .theme-toggle .tt-knob svg { transition: opacity .3s var(--ease), transform .55s cubic-bezier(.34,1.56,.64,1) !important; }
+html.theme-switching .theme-toggle .tt-ic { transition: opacity .3s var(--ease), transform .45s cubic-bezier(.34,1.56,.64,1), fill .3s var(--ease) !important; }
+
+/* ============================================================
+   Q 彈手感（彈簧曲線）：只用在小型、可按的控制元件，大面積卡片維持沉穩
+   ============================================================ */
+:root { --spring: cubic-bezier(.34,1.56,.64,1); }
+/* 按下時快速壓下，放開時彈回並微微超過 */
+.btn-contact { transition: background var(--t), gap .4s var(--spring), transform .45s var(--spring); }
+.btn-outline { transition: background var(--t), color var(--t), transform .45s var(--spring); }
+.btn-outline svg { transition: transform .4s var(--spring); }
+.back-btn { transition: color var(--t), background var(--t), transform .45s var(--spring); }
+.back-btn .back-icon { transition: transform .4s var(--spring); }
+.back-to-top { transition: opacity var(--t), transform .45s var(--spring), box-shadow var(--t); }
+.modal-copy { transition: color var(--t), background var(--t), transform .45s var(--spring); }
+.modal-close, .lightbox-close { transition: background var(--t), color var(--t), transform .45s var(--spring); }
+.comments-nav-btn { transition: border-color var(--t), background var(--t), transform .45s var(--spring); }
+.nav-logo { transition: transform .45s var(--spring), color var(--t); }
+.btn-contact:active, .btn-outline:active, .back-btn:active, .back-to-top:active, .modal-copy:active,
+.modal-close:active, .lightbox-close:active, .comments-nav-btn:active, .nav-logo:active,
+.btn-contact.is-pressed, .btn-outline.is-pressed, .back-btn.is-pressed, .back-to-top.is-pressed, .modal-copy.is-pressed,
+.comments-nav-btn.is-pressed, .nav-logo.is-pressed { transition-duration: .12s; transition-timing-function: var(--ease); }
+.modal-close:active, .lightbox-close:active { transform: scale(.9); }
+@media (hover: hover) {
+  .modal-close:hover, .lightbox-close:hover { transform: scale(1.08) rotate(90deg); }
+  .modal-close:active, .lightbox-close:active { transform: scale(.92) rotate(90deg); }
+}
+/* 聯絡視窗：彈出時帶一點回彈 */
+.modal-box { transition: transform .5s var(--spring); }
+/* 箭頭圓底：滑過時圓底輕輕彈大一下 */
+.proj-m-arrow-btn, .proj-link-arrow, .proj-l-arrow-wrap { transition: background var(--t), transform .45s var(--spring); }
+@media (hover: hover) {
+  .proj-card-m:hover .proj-m-arrow-btn,
+  .proj-link-card:hover .proj-link-arrow,
+  .proj-card-l:hover .proj-l-arrow-wrap { transform: scale(1.1); }
+}
+/* 複製成功的勾勾：彈得更明顯一點 */
+@keyframes copy-pop { 0% { transform: scale(.3) rotate(-20deg); } 55% { transform: scale(1.25) rotate(6deg); } 80% { transform: scale(.95); } 100% { transform: none; } }
+.modal-copy.is-copied .ic-check { animation: copy-pop .5s var(--ease); }
+@media (max-width: 600px) {
+  /* 手機版返回鈕會隨捲動上下收合，收合動作維持原本的平順曲線 */
+  .back-btn { transition: color var(--t), background var(--t), transform .35s cubic-bezier(.4,0,.2,1); }
+}
+
+/* Q 彈加強：回彈幅度更大、按壓更深 */
+:root { --spring: cubic-bezier(.28,2.1,.5,.9); }
+.btn-contact, .btn-outline, .back-btn, .back-to-top, .modal-copy, .modal-close, .lightbox-close, .comments-nav-btn, .nav-logo,
+.proj-m-arrow-btn, .proj-link-arrow, .proj-l-arrow-wrap { transition-duration: .55s; }
+.btn-contact:active, .btn-outline:active, .back-btn:active, .nav-logo:active,
+.btn-contact.is-pressed, .btn-outline.is-pressed, .back-btn.is-pressed, .nav-logo.is-pressed { transform: scale(.92); }
+.back-to-top:active, .back-to-top.is-pressed, .modal-copy:active, .modal-copy.is-pressed,
+.comments-nav-btn:active:not(:disabled), .comments-nav-btn.is-pressed:not(:disabled) { transform: scale(.85); }
+.modal-box { transform: translateY(32px) scale(.92); transition: transform .6s var(--spring); }
+.modal-overlay.open .modal-box { transform: none; }
+@media (hover: hover) {
+  .proj-card-m:hover .proj-m-arrow-btn,
+  .proj-link-card:hover .proj-link-arrow,
+  .proj-card-l:hover .proj-l-arrow-wrap { transform: scale(1.18); }
+  .comments-nav-btn:hover:not(:disabled):not(:active) { transform: scale(1.12); }
+  .modal-close:hover, .lightbox-close:hover { transform: scale(1.14) rotate(90deg); }
+  .back-to-top:hover { transform: translateY(-5px); }
+}
+@media (max-width: 600px) { .back-btn { transition-duration: .2s, .2s, .35s; transition-timing-function: ease, ease, cubic-bezier(.4,0,.2,1); } }

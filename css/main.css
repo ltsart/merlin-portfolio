@@ -2106,3 +2106,67 @@ html.theme-switching .theme-toggle .tt-ic { transition: opacity .3s var(--ease),
 
 /* 深色模式：毛玻璃底色與頁面背景同色，第一畫面看不到色塊（與淺色模式一致）；捲到圖片上時才透出毛玻璃 */
 html[data-theme="dark"] { --glass: rgba(18,20,19,.72); --glass-border: rgba(255,255,255,0); }
+
+/* Comments：放大卡片左右兩張被牽動，微微放大、稍晚一拍跟上 */
+.comment-card.is-near { transform: scale(1.02); transition-delay: .07s; }
+.comment-card:not(.is-near):not(.is-spotlight) { transition-delay: 0s; }
+
+/* Comments 放大卡片：深淺模式都換成「浮起」色（比一般卡片更亮一階），體驗一致 */
+:root { --card-accent-raised: #f5fcf9; }
+html[data-theme="dark"] { --card-accent-raised: #1c2d29; }
+.comment-card.is-spotlight { background: var(--card-accent-raised); box-shadow: 0 14px 36px rgba(15,100,85,.18); }
+html[data-theme="dark"] .comment-card.is-spotlight { background: var(--card-accent-raised); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+
+/* ============================================================
+   UI 細節強化（參考 Master UI「14 個 UI 細節」）
+   ============================================================ */
+
+/* 1. 淺色主題用「月光石」分層：頁面稍灰、卡片最亮，越浮越亮（與深色模式的黑曜石邏輯一致） */
+:root {
+  --bg:                 #f4f6f5;
+  --surface:            #eceeed;
+  --card:               #ffffff;
+  --card-accent:        #e8f5f1;
+  --card-accent-raised: #ffffff;
+  --glass:              rgba(244,246,245,.72);
+}
+html:not([data-theme="dark"]) .proj-m-arrow-btn { background: var(--primary-light); }
+html:not([data-theme="dark"]) .proj-l-arrow-wrap { background: #e3f4ef; }
+
+/* 2. 陰影疊六層：近處銳利、遠處柔和，比單層陰影更自然 */
+:root {
+  --shadow-s: 0 1px 1px rgba(20,40,35,.04), 0 2px 2px rgba(20,40,35,.04), 0 4px 4px rgba(20,40,35,.04);
+  --shadow-m: 0 1px 1px rgba(20,40,35,.03), 0 2px 2px rgba(20,40,35,.03), 0 4px 4px rgba(20,40,35,.03), 0 8px 8px rgba(20,40,35,.03), 0 16px 16px rgba(20,40,35,.03);
+  --shadow-l: 0 1px 1px rgba(20,40,35,.03), 0 2px 2px rgba(20,40,35,.03), 0 4px 4px rgba(20,40,35,.03), 0 8px 8px rgba(20,40,35,.03), 0 16px 16px rgba(20,40,35,.03), 0 32px 32px rgba(20,40,35,.03);
+}
+html[data-theme="dark"] {
+  --shadow-s: 0 1px 1px rgba(0,0,0,.18), 0 2px 2px rgba(0,0,0,.18), 0 4px 4px rgba(0,0,0,.18);
+  --shadow-m: 0 1px 1px rgba(0,0,0,.14), 0 2px 2px rgba(0,0,0,.14), 0 4px 4px rgba(0,0,0,.14), 0 8px 8px rgba(0,0,0,.14), 0 16px 16px rgba(0,0,0,.14);
+  --shadow-l: 0 1px 1px rgba(0,0,0,.14), 0 2px 2px rgba(0,0,0,.14), 0 4px 4px rgba(0,0,0,.14), 0 8px 8px rgba(0,0,0,.14), 0 16px 16px rgba(0,0,0,.14), 0 32px 32px rgba(0,0,0,.14);
+}
+.comment-card.is-spotlight,
+html[data-theme="dark"] .comment-card.is-spotlight { box-shadow: var(--shadow-l); }
+.modal-box { box-shadow: var(--shadow-l); }
+html[data-theme="dark"] .proj-card-m:hover { box-shadow: 0 0 0 1px rgba(255,255,255,.1), var(--shadow-l); }
+
+/* 3. 內外圓角同心：外層圓角 = 內層圓角 + 間距 */
+/* B 方案：Header 緊貼版。Contact 四周都留 16px，外框圓角 = Contact 半徑 + 16 */
+.nav-right { height: auto; padding: 16px 16px 16px 32px; border-radius: calc(27px + 16px); }
+@media (min-width: 601px) { .nav-logo { height: 86px; border-radius: 43px; } }
+.proj-list-hl { border-radius: calc(var(--radius-m) + 20px); } /* 封面圖圓角 14，距滑動底邊緣 20 */
+
+/* 4. 看起來小、按起來大：小按鈕的可點範圍擴大到 44px */
+.modal-copy::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+.theme-toggle::after { content: ''; position: absolute; inset: -4px -2px; border-radius: var(--radius-pill); }
+
+/* 5. 連續曲率圓角（squircle）：直線轉進圓角沒有接痕；支援的瀏覽器才套用，圓角同步放大以維持視覺大小 */
+@supports (corner-shape: squircle) {
+  .proj-card-m, .comment-card, .proj-link-card { corner-shape: squircle; border-radius: calc(var(--radius-l) * 1.6); }
+  .proj-list-hl { corner-shape: squircle; border-radius: calc((var(--radius-m) + 20px) * 1.6); }
+  .modal-box { corner-shape: squircle; border-radius: calc(var(--radius-xl) * 1.6); }
+}
+
+/* Header 分組：不畫線，靠留白分成三組（文字連結｜深淺切換｜Contact）；組內 --g-in、組之間 --g-out */
+.nav-right { --g-in: 20px; --g-out: 40px; gap: var(--g-in); }
+.nav-sep { display: block; width: 0; height: 0; flex: none; margin: 0 calc((var(--g-out) - 2 * var(--g-in)) / 2); }
+.nav-right .theme-toggle { margin-right: 0; }

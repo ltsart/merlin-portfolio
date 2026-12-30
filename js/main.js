@@ -621,7 +621,13 @@ document.addEventListener('DOMContentLoaded', () => {
     return b;
   }
   const contact = document.querySelector('.nav-right .btn-contact');
-  if (contact) contact.parentNode.insertBefore(make(), contact);
+  if (contact) {
+    const sep = () => { const i = document.createElement('i'); i.className = 'nav-sep'; i.setAttribute('aria-hidden', 'true'); return i; };
+    const t = make();
+    contact.parentNode.insertBefore(sep(), contact);
+    contact.parentNode.insertBefore(t, contact.previousSibling);
+    contact.parentNode.insertBefore(sep(), t);
+  }
   const burger = document.querySelector('.nav-inner > .nav-hamburger');
   if (burger) {
     const wrap = document.createElement('div');
@@ -672,7 +678,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function spotlight(card) {
     track.querySelectorAll('.comment-card.is-spotlight').forEach(c => { if (c !== card) c.classList.remove('is-spotlight'); });
-    if (card) card.classList.add('is-spotlight');
+    const near = card ? [card.previousElementSibling, card.nextElementSibling].filter(c => c && c.classList.contains('comment-card')) : [];
+    track.querySelectorAll('.comment-card.is-near').forEach(c => { if (!near.includes(c)) c.classList.remove('is-near'); });
+    if (card) { card.classList.remove('is-near'); card.classList.add('is-spotlight'); }
+    near.forEach(c => c.classList.add('is-near'));
     current = card;
   }
   function next() {

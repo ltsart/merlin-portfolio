@@ -1102,6 +1102,7 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
 .dg-chip.t3 { color: #4f6d12; }
 .dg-chip.none { background: var(--surface); color: var(--text-3); }
 .dg-steps.c4 { grid-template-columns: repeat(4, 1fr); }
+.dg-steps b { padding-right: 16px; }
 .dg-chip.ns { background: #e1ecf8; color: #1f5a9e; }
 .dg-chip.us { background: var(--c3); color: var(--primary-deeper); }
 /* PMC：OEE 與指標關係 */

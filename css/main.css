@@ -2008,3 +2008,6 @@ html[data-theme="dark"] .proj-l-img { box-shadow: 0 0 0 1px rgba(255,255,255,.08
 .proj-list-hl.no-anim { transition: opacity .35s var(--ease); }
 .proj-list.has-hl { isolation: isolate; }
 .proj-list.has-hl .proj-card-l { isolation: auto; }
+
+/* 專案頁內嵌影片 */
+.proj-video { display: block; width: 100%; height: auto; border-radius: var(--radius-m); background: var(--surface); }

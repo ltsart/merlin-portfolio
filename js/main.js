@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---- Lightbox：專案詳情頁圖片點擊放大（參考曉山波官網） ---- */
   (function initLightbox() {
-    const pageImgs = Array.from(document.querySelectorAll('.proj-detail-page .proj-img'));
+    const pageImgs = Array.from(document.querySelectorAll('.proj-detail-page img.proj-img'));
     if (!pageImgs.length) return;
     const total = pageImgs.length;
     const LONG_RATIO = 1.5; // 高／寬超過這個比例就當長截圖，改成上下捲動
@@ -734,4 +734,10 @@ document.querySelectorAll('.comments-prev, .comments-next').forEach(btn => {
   }
   cards.forEach(c => c.addEventListener('mouseenter', () => moveTo(c)));
   list.addEventListener('mouseleave', () => { hl.style.opacity = '0'; shown = false; });
+})();
+
+// 專案頁影片：系統開啟「減少動態效果」時不自動播放，改顯示播放控制列
+(function () {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('video.proj-video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 })();

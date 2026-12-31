@@ -33,8 +33,20 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (mobileMenu && mobileMenu.classList.contains('open')) {
       closeMenu(); // 如果選單開著，返回手勢先關閉選單
     } else {
-      history.pushState(null, ''); // 否則留在當前頁
+      // 首頁、而且不是從站內其他頁過來的（再上一頁就會離開網站）：留在首頁
+      const atHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+      const fromSite = document.referrer && document.referrer.indexOf(location.host) > -1;
+      if (atHome && !fromSite) history.pushState(null, '');
+      else history.back(); // 其他頁：緩衝紀錄已用掉，再往前一頁，回到真正的上一頁
     }
+  });
+
+  /* ---- 從上一頁／下一頁回來時（瀏覽器快取還原），把離開前的淡出狀態復原，不然整頁會是空白 ---- */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    document.body.style.animation = 'none';
+    document.body.style.transition = 'none';
+    document.body.style.opacity = '1';
   });
 
   /* ---- Hide/Show Nav on scroll (mobile only) ---- */

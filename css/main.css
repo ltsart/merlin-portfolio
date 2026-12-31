@@ -2334,3 +2334,13 @@ html.theme-vt-soft::view-transition-new(root) {
   -webkit-mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-r) - 180px), rgba(0,0,0,.5) calc(var(--vt-r) - 90px), transparent var(--vt-r));
           mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-r) - 180px), rgba(0,0,0,.5) calc(var(--vt-r) - 90px), transparent var(--vt-r));
 }
+
+/* 燈箱關閉鈕：燈箱背景不分深淺模式都是暗的，按鈕固定白底深色叉叉（原本叉叉用 --text-1，深色模式會變成白底白叉） */
+.lightbox-close { color: #1f2321; }
+
+/* 首頁照片後的綠色光暈：深色模式提高濃度與飽和度，跟淺色模式一樣看得出來（原本只有 .14 透明度，在深色底上變成灰灰的幾乎看不到） */
+html[data-theme="dark"] .hero::before { opacity: .5; filter: saturate(2.4) brightness(.6); }
+
+/* About Intro 分段 */
+.intro-text + .intro-text { margin-top: 1em; }
+.intro-text { text-wrap: pretty; } /* 避免段落最後一行只剩幾個字 */

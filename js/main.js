@@ -713,7 +713,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const dark = current() === 'dark';
     btns.forEach(b => { b.setAttribute('aria-checked', String(dark)); b.title = dark ? '深色模式（點擊切換為淺色）' : '淺色模式（點擊切換為深色）'; });
   }
-  function apply(theme, animate) {
+  function apply(theme, animate, origin) {
+    // 支援畫面轉場的瀏覽器：從開關位置用圓形擴散出新模式，整個畫面一起換，不會有漸層、陰影不同步而閃一下的問題
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (animate && origin && document.startViewTransition && !reduce) {
+      const r = origin.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const soft = window.CSS && CSS.registerProperty !== undefined && CSS.supports('mask-image', 'radial-gradient(#000, transparent)');
+      const feather = 180; // 邊緣柔化的寬度（px）
+      root.style.setProperty('--vt-x', x + 'px');
+      root.style.setProperty('--vt-y', y + 'px');
+      root.classList.add('theme-vt');
+      if (soft) root.classList.add('theme-vt-soft');
+      const vt = document.startViewTransition(() => { root.setAttribute('data-theme', theme); sync(); });
+      vt.ready.then(() => {
+        const opt = { duration: 800, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards', pseudoElement: '::view-transition-new(root)' }; // forwards：動畫結束後停在全開，不然會閃回舊畫面一格
+        if (soft) root.animate({ '--vt-r': ['0px', (end + feather) + 'px'] }, opt);
+        else root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] }, opt);
+      }).catch(() => {});
+      vt.finished.finally(() => root.classList.remove('theme-vt-soft'));
+      vt.finished.finally(() => root.classList.remove('theme-vt'));
+      return;
+    }
     if (animate) {
       root.classList.add('theme-switching');
       clearTimeout(apply.t);
@@ -734,7 +756,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const next = current() === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('theme', next); } catch (e) {}
       b.classList.remove('is-flipping'); void b.offsetWidth; b.classList.add('is-flipping');
-      apply(next, true);
+      apply(next, true, b);
     });
     b.addEventListener('touchstart', () => b.classList.add('is-pressed'), { passive: true });
     b.addEventListener('touchend',   () => b.classList.remove('is-pressed'));

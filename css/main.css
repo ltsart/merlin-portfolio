@@ -2322,3 +2322,15 @@ html[data-theme="dark"] .proj-filter-pill { background: #2a302e; }
   .proj-filter { margin-bottom: 24px; }
   .proj-filter-btn { padding: 9px 14px; }
 }
+
+/* 深淺模式切換：圓形擴散（View Transitions）。新畫面從開關位置用圓形展開，舊畫面留在下面不動 */
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-vt::view-transition-new(root) { z-index: 2; }
+html.theme-vt::view-transition-old(root) { z-index: 1; }
+/* 柔邊版：用漸層遮罩取代硬邊圓形，邊緣像暈開一樣 */
+@property --vt-r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+html.theme-vt-soft::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-r) - 180px), rgba(0,0,0,.5) calc(var(--vt-r) - 90px), transparent var(--vt-r));
+          mask-image: radial-gradient(circle at var(--vt-x) var(--vt-y), #000 calc(var(--vt-r) - 180px), rgba(0,0,0,.5) calc(var(--vt-r) - 90px), transparent var(--vt-r));
+}

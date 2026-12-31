@@ -254,13 +254,21 @@ document.addEventListener('DOMContentLoaded', () => {
     function match(card, f) { return f === 'all' || (card.dataset.skills || '').split(' ').includes(f); }
     function show(f) {
       cards.forEach(c => c.classList.remove('is-filtering-out', 'is-filtering-in'));
+      const btn = btns.find(b => b.dataset.filter === f);
+      const order = btn && btn.dataset.order ? btn.dataset.order.split(' ') : [];
+      cards.forEach((c, idx) => {
+        const slug = (c.getAttribute('href') || '').split('/').pop().replace(/^project-|\.html.*$/g, '');
+        const k = order.indexOf(slug);
+        c.style.order = k > -1 ? k : order.length + idx;
+      });
+      const visible = cards.filter(c => match(c, f)).sort((a, b) => a.style.order - b.style.order);
       let i = 0;
       cards.forEach(c => {
         const on = match(c, f);
         c.classList.toggle('is-filter-hidden', !on);
         if (on) {
           c.classList.add('visible');
-          if (!reduce) { c.style.setProperty('--i', i++); void c.offsetWidth; c.classList.add('is-filtering-in'); }
+          if (!reduce) { c.style.setProperty('--i', visible.indexOf(c)); void c.offsetWidth; c.classList.add('is-filtering-in'); }
         }
       });
     }

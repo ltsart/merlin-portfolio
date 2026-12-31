@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="css/main.css?v=202612310434">
+  <link rel="stylesheet" href="css/main.css?v=202612310504">
 </head>
 <body>
 
@@ -43,9 +43,9 @@
   <div class="container" style="padding-bottom: 80px;">
     <div class="proj-filter" role="toolbar" aria-label="依擅長能力篩選專案">
       <button type="button" class="proj-filter-btn is-active" data-filter="all" aria-pressed="true">全部</button>
-      <button type="button" class="proj-filter-btn" data-filter="ui" aria-pressed="false">介面設計</button>
-      <button type="button" class="proj-filter-btn" data-filter="flow" aria-pressed="false">體驗流程設計</button>
-      <button type="button" class="proj-filter-btn" data-filter="system" aria-pressed="false">設計系統</button>
+      <button type="button" class="proj-filter-btn" data-filter="ui" data-order="catcare richart vivotek teamwalk" aria-pressed="false">介面設計</button>
+      <button type="button" class="proj-filter-btn" data-filter="flow" data-order="pmc nanshan uniRing vivotek" aria-pressed="false">體驗流程設計</button>
+      <button type="button" class="proj-filter-btn" data-filter="system" data-order="vivotek nanshan richart solpoart" aria-pressed="false">設計系統</button>
       <button type="button" class="proj-filter-btn" data-filter="research" aria-pressed="false">使用者研究</button>
       <button type="button" class="proj-filter-btn" data-filter="pm" aria-pressed="false">專案管理</button>
       <button type="button" class="proj-filter-btn" data-filter="graphic" aria-pressed="false">平面設計</button>
@@ -70,7 +70,7 @@
       </a>
 
       <!-- Solpoart -->
-      <a href="project-solpoart.html" class="proj-card-m reveal" data-skills="ui flow">
+      <a href="project-solpoart.html" class="proj-card-m reveal" data-skills="ui flow system">
         <img class="proj-m-img" src="assets/covers/Project=Solpoart_M.webp?v=2" alt="曉山波設計官方網站">
         <div class="proj-m-body">
           <div class="proj-m-tags">
@@ -130,7 +130,7 @@
       </a>
 
       <!-- 南山人壽 -->
-      <a href="project-nanshan.html" class="proj-card-m reveal" data-skills="ui flow system">
+      <a href="project-nanshan.html" class="proj-card-m reveal" data-skills="ui flow system graphic">
         <img class="proj-m-img" src="assets/covers/Project=Nanshan Fido_M.webp" alt="南山人壽 FIDO App">
         <div class="proj-m-body">
           <div class="proj-m-tags">
@@ -261,6 +261,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=202612310434"></script>
+<script src="js/main.js?v=202612310504"></script>
 </body>
 </html>

@@ -178,6 +178,56 @@ document.addEventListener('DOMContentLoaded', () => {
     if (link.dataset.page === currentPath) link.classList.add('active');
   });
 
+  /* ---- 導覽連結：滑動膠囊底 ---- */
+  (function () {
+    const bar = document.querySelector('.nav-right');
+    if (!bar) return;
+    const links = [...bar.querySelectorAll('.nav-link')];
+    if (!links.length) return;
+    const pill = document.createElement('span');
+    pill.className = 'nav-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    bar.insertBefore(pill, bar.firstChild);
+    const active = links.find(l => l.classList.contains('active'));
+    function moveTo(el, instant) {
+      if (!el) { pill.classList.remove('is-on'); return; }
+      const wasOff = !pill.classList.contains('is-on');
+      pill.classList.toggle('no-anim', instant || wasOff);
+      pill.style.width = el.offsetWidth + 'px';
+      pill.style.height = el.offsetHeight + 'px';
+      pill.style.transform = 'translate(' + el.offsetLeft + 'px,' + el.offsetTop + 'px)';
+      void pill.offsetWidth;
+      pill.classList.add('is-on');
+      pill.classList.remove('no-anim');
+    }
+    if (matchMedia('(hover: hover)').matches) {
+      links.forEach(l => l.addEventListener('mouseenter', () => moveTo(l)));
+      bar.addEventListener('mouseleave', () => moveTo(active || null));
+    }
+    const place = () => moveTo(active || null, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); else place();
+    window.addEventListener('resize', place);
+  })();
+
+  /* ---- Header 立體傾斜 ---- */
+  if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.site-nav .nav-logo, .site-nav .nav-right').forEach(el => {
+      const max = el.classList.contains('nav-right') ? 3 : 7;
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.classList.add('is-tilting');
+        el.style.setProperty('--ry', (x * max * 2).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-y * max * 2).toFixed(2) + 'deg');
+      });
+      el.addEventListener('mouseleave', () => {
+        el.classList.remove('is-tilting');
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
   /* ---- Page Transition: 淡出後導航 (200ms ease-out) ---- */
   document.querySelectorAll('a[href]').forEach(link => {
     const href = link.getAttribute('href');

@@ -2170,3 +2170,68 @@ html[data-theme="dark"] .proj-card-m:hover { box-shadow: 0 0 0 1px rgba(255,255,
 .nav-right { --g-in: 20px; --g-out: 40px; gap: var(--g-in); }
 .nav-sep { display: block; width: 0; height: 0; flex: none; margin: 0 calc((var(--g-out) - 2 * var(--g-in)) / 2); }
 .nav-right .theme-toggle { margin-right: 0; }
+
+/* ============================================================
+   Header 質感強化
+   ============================================================ */
+
+/* 1. 玻璃邊緣受光線：上緣一道細白光＋極淡的外框，像光打在玻璃邊上 */
+@media (max-width: 600px) { .nav-hamburger { box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.35), 0 0 0 1px rgba(20,40,35,.04); } html[data-theme="dark"] .nav-hamburger { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.04), 0 0 0 1px rgba(0,0,0,.25); } }
+.nav-logo, .nav-right, .nav-toggle-wrap {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.35), 0 0 0 1px rgba(20,40,35,.04);
+}
+html[data-theme="dark"] .nav-logo,
+html[data-theme="dark"] .nav-right,
+html[data-theme="dark"] .nav-toggle-wrap {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.04), 0 0 0 1px rgba(0,0,0,.25);
+}
+
+/* 2. 導覽連結：滑動的膠囊底取代底線 */
+.nav-right { position: relative; padding-left: 20px; --g-in: 4px; --g-out: 28px; }
+.nav-right .theme-toggle { margin-right: 12px; }
+.site-nav .nav-right .nav-link {
+  position: relative; z-index: 1;
+  padding: 9px 14px; border-radius: var(--radius-pill);
+  background: none; transition: color var(--t);
+}
+.nav-pill {
+  position: absolute; left: 0; top: 0; z-index: 0;
+  height: 0; width: 0; border-radius: var(--radius-pill);
+  background: rgba(15,187,159,.1);
+  opacity: 0; pointer-events: none;
+  transition: transform .45s var(--spring), width .45s var(--spring), opacity .2s var(--ease);
+}
+.nav-pill.is-on { opacity: 1; }
+.nav-pill.no-anim { transition: opacity .2s var(--ease); }
+html[data-theme="dark"] .nav-pill { background: rgba(61,216,189,.12); }
+@media (hover: hover) {
+  .site-nav .nav-right .nav-link:hover { background: none; }
+}
+
+/* 3. Contact：綠色光暈收斂成多層陰影 */
+.site-nav .btn-contact,
+html[data-theme="dark"] .site-nav .btn-contact {
+  box-shadow: 0 1px 1px rgba(8,110,92,.14), 0 2px 3px rgba(8,110,92,.1), 0 5px 10px rgba(8,110,92,.1), inset 0 1px 0 rgba(255,255,255,.18);
+}
+html[data-theme="dark"] .site-nav .btn-contact {
+  box-shadow: 0 1px 1px rgba(0,0,0,.3), 0 2px 4px rgba(0,0,0,.25), 0 6px 12px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+/* 5. Logo 字標：名字粗、Portfolio 細，用字重做出層次 */
+.nav-logo { gap: 7px; font-size: 16px; }
+.logo-name { font-weight: 700; letter-spacing: -.02em; }
+.logo-sub  { font-weight: 400; color: var(--text-3); letter-spacing: .01em; transition: color var(--t); }
+@media (hover: hover) {
+  .nav-logo:hover .logo-sub { color: inherit; opacity: .7; }
+}
+
+/* Header 立體傾斜：游標移入時膠囊朝游標方向微微傾斜，移開後彈回 */
+.nav-logo, .nav-right {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .6s var(--spring), color var(--t), box-shadow .3s var(--ease);
+}
+.nav-logo.is-tilting, .nav-right.is-tilting { transition: transform .15s var(--ease-out, ease-out), color var(--t), box-shadow .3s var(--ease); }
+.nav-logo:active, .nav-logo.is-pressed { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(.95); }
+@media (prefers-reduced-motion: reduce) {
+  .nav-logo, .nav-right { transform: none !important; }
+}

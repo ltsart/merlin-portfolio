@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="css/main.css?v=202612310504">
+  <link rel="stylesheet" href="css/main.css?v=202612310553">
 </head>
 <body>
 <nav class="site-nav">
@@ -35,7 +35,7 @@
       超棒咪的照護筆記 App
     </a>
     <div class="back-btn-spacer"></div>
-    <div class="proj-hero-wrap"><img class="proj-hero-img" src="assets/covers/Project=CatCare_L.webp?v=4" alt="超棒咪的照護筆記 App"></div>
+    <div class="proj-hero-wrap"><img class="proj-hero-img" src="assets/covers/Project=CatCare_L.webp?v=5" alt="超棒咪的照護筆記 App"></div>
     <h1 class="proj-detail-title reveal">超棒咪的照護筆記 App</h1>
     <div class="proj-meta reveal"><div class="proj-meta-row"><span class="proj-meta-label">時間</span><span class="proj-meta-value">2026年</span></div><div class="proj-meta-row"><span class="proj-meta-label">產業</span><span class="proj-meta-value">寵物照護／個人專案</span></div><div class="proj-meta-row"><span class="proj-meta-label">類別</span><span class="proj-meta-value">App 設計、介面設計、設計系統、AI 協作開發</span></div><div class="proj-meta-row"><span class="proj-meta-label">角色</span><span class="proj-meta-value">產品設計、介面設計、前端開發（與 AI 協作）</span></div></div>
     <p class="proj-detail-desc reveal">家裡的高齡貓需要每天多次給藥、記錄飲食與排泄，我為輪流照顧的家人做了一個能快速記錄、彼此同步的手機網頁 App。我負責定義照護流程、做出設計判斷並驗收細節，程式實作與介面調整則與 Claude 協作完成。</p>
@@ -70,16 +70,16 @@
           <li><strong>藥單：</strong>每天自動延續前一天的藥單，換藥時只需修改</li>
         </ul>
         <figure class="proj-fig is-screen reveal">
-          <img class="proj-img full" src="assets/project_img_cat_01.webp?v=3" data-full="assets/full/project_img_cat_01.webp?v=3" alt="四個分頁的核心畫面" loading="lazy">
+          <img class="proj-img full" src="assets/project_img_cat_01.webp?v=6" data-full="assets/full/project_img_cat_01.webp?v=6" alt="四個分頁的核心畫面" loading="lazy">
           <figcaption>餵藥、餵食、飲水、觀察四個分頁，各自對應一種照護動作</figcaption>
         </figure>
         <figure class="proj-fig is-screen reveal">
-          <img class="proj-img full" src="assets/project_img_cat_02.webp?v=3" data-full="assets/full/project_img_cat_02.webp?v=3" alt="照護情境設計" loading="lazy">
+          <img class="proj-img full" src="assets/project_img_cat_02.webp?v=6" data-full="assets/full/project_img_cat_02.webp?v=6" alt="照護情境設計" loading="lazy">
           <figcaption>肉泥改填百分比、一鍵記尿尿、時段完成回饋</figcaption>
         </figure>
         <p>另一個關鍵是「照護日」。半夜餵的那一餐，對照顧者來說屬於「今天晚上」，因此全 App 以早上 7 點作為一天的分界，統計、提醒與列表都依照同一個定義。</p>
         <figure class="proj-fig reveal">
-          <img class="proj-img full" src="assets/project_img_cat_03.webp?v=3" data-full="assets/full/project_img_cat_03.webp?v=3" alt="照護日與深色模式" loading="lazy">
+          <img class="proj-img full" src="assets/project_img_cat_03.webp?v=6" data-full="assets/full/project_img_cat_03.webp?v=6" alt="照護日與深色模式" loading="lazy">
           <figcaption>一天從早上 7 點開始，半夜的紀錄算進前一天；深色模式同樣維持對比與層次</figcaption>
         </figure>
       </section>
@@ -89,7 +89,7 @@
         <p>改版時也試過在首頁加入 Bento 風格的總覽面板，集中顯示藥、熱量、水分與尿尿。實際放進 App 後，它和各分頁的內容重複，反而把最常用的「餵藥」往下推。</p>
         <p>最後拿掉總覽，維持一頁一件事，並記住使用者上次離開的頁面。</p>
         <figure class="proj-fig is-screen reveal">
-          <img class="proj-img full" src="assets/project_img_cat_04.webp?v=3" data-full="assets/full/project_img_cat_04.webp?v=3" alt="改版前後對照" loading="lazy">
+          <img class="proj-img full" src="assets/project_img_cat_04.webp?v=6" data-full="assets/full/project_img_cat_04.webp?v=6" alt="改版前後對照" loading="lazy">
           <figcaption>改版前後：從整塊橘色標題列，到大標題、陰影卡片與浮動選單</figcaption>
         </figure>
       </section>
@@ -97,13 +97,17 @@
         <h2 class="proj-story-heading">設計規範與 AI 協作</h2>
         <p>我把色彩、字體、元件與圓角整理成規範，作為每次請 AI 修改的依據：</p>
         <ul class="proj-story-list">
-          <li><strong>色彩：</strong>主色漸層只用在主要按鈕與選中狀態，「完成／達標」一律是綠色</li>
+          <li><strong>色彩：</strong>按鈕用中性深色，紅、黃、綠、藍、紫只留給狀態，「完成／達標」一律是綠色</li>
           <li><strong>對比：</strong>文字對比維持 4.5:1 以上，狀態不只靠顏色辨識</li>
           <li><strong>數字：</strong>使用等寬字體，數值更新時不會左右晃動</li>
         </ul>
         <figure class="proj-fig is-screen reveal">
-          <img class="proj-img full" src="assets/project_img_cat_05.webp" data-full="assets/full/project_img_cat_05.webp" alt="設計規範" loading="lazy">
-          <figcaption>色彩、對比、數字字體、元件與圓角規範</figcaption>
+          <img class="proj-img full" src="assets/project_img_cat_05.webp?v=6" data-full="assets/full/project_img_cat_05.webp?v=6" alt="設計規範" loading="lazy">
+          <figcaption>設計規範：淺色和深色兩組色彩、字體階層、圓角與間距。按鈕用中性深色，紅黃綠藍紫只留給狀態</figcaption>
+        </figure>
+        <figure class="proj-fig is-screen reveal">
+          <img class="proj-img full" src="assets/project_img_cat_05b.webp?v=6" data-full="assets/full/project_img_cat_05b.webp?v=6" alt="元件庫" loading="lazy">
+          <figcaption>元件庫：按鈕的預設／按下／停用、輸入、分段切換、核取、紀錄卡片、狀態標籤、進度條、小圖表、底部導覽列、空狀態，以及同一套元件的深色模式</figcaption>
         </figure>
         <figure class="proj-diagram reveal" aria-label="與 AI 的分工">
           <div class="dg-split">
@@ -112,7 +116,7 @@
           </div>
         </figure>
         <figure class="proj-fig is-screen reveal">
-          <img class="proj-img full" src="assets/project_img_cat_06.webp" data-full="assets/full/project_img_cat_06.webp" alt="與 AI 的修改對話" loading="lazy">
+          <img class="proj-img full" src="assets/project_img_cat_06.webp?v=6" data-full="assets/full/project_img_cat_06.webp?v=6" alt="與 AI 的修改對話" loading="lazy">
           <figcaption>三段真實的修改對話：我提出問題，Claude 動手，我驗收</figcaption>
         </figure>
       </section>
@@ -131,7 +135,7 @@
         <p>App 的連結也分享給看診的動物醫院，醫生能第一時間掌握狀況並給予建議。</p>
         <p>這個專案讓我更確定，照護工具的重點在少一個步驟、不會出錯；和 AI 協作時，決定留下什麼、拿掉什麼，仍然要回到使用情境判斷。</p>
         <figure class="proj-fig reveal">
-          <img class="proj-img full" src="assets/project_img_cat_07.webp?v=5" data-full="assets/full/project_img_cat_07.webp?v=5" alt="統計與趨勢" loading="lazy">
+          <img class="proj-img full" src="assets/project_img_cat_07.webp?v=6" data-full="assets/full/project_img_cat_07.webp?v=6" alt="統計與趨勢" loading="lazy">
           <figcaption>每日營養、體重與熱量趨勢，以及依量測地點比較體重</figcaption>
         </figure>
       </section>
@@ -161,6 +165,6 @@
     </div>
   </div>
 </div>
-<script src="js/main.js?v=202612310504"></script>
+<script src="js/main.js?v=202612310553"></script>
 </body>
 </html>

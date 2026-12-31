@@ -2344,3 +2344,6 @@ html[data-theme="dark"] .hero::before { opacity: .5; filter: saturate(2.4) brigh
 /* About Intro 分段 */
 .intro-text + .intro-text { margin-top: 1em; }
 .intro-text { text-wrap: pretty; } /* 避免段落最後一行只剩幾個字 */
+
+/* About Intro：多行段落改成齊左比較好讀；文字區塊本身維持置中，跟上方標題對齊 */
+.intro-text { text-align: left; max-width: 640px; margin-left: auto; margin-right: auto; }

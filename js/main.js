@@ -228,6 +228,71 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ---- 專案篩選器 ---- */
+  (function () {
+    const bar = document.querySelector('.proj-filter');
+    const grid = document.querySelector('.projects-grid');
+    if (!bar || !grid) return;
+    const btns = [...bar.querySelectorAll('.proj-filter-btn')];
+    const cards = [...grid.querySelectorAll('.proj-card-m')];
+    const pill = document.createElement('span');
+    pill.className = 'proj-filter-pill no-anim';
+    pill.setAttribute('aria-hidden', 'true');
+    bar.insertBefore(pill, bar.firstChild);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 'all', timer;
+
+    function placePill(btn, instant) {
+      pill.classList.toggle('no-anim', !!instant);
+      pill.style.width = btn.offsetWidth + 'px';
+      pill.style.height = btn.offsetHeight + 'px';
+      pill.style.transform = 'translate(' + btn.offsetLeft + 'px,' + btn.offsetTop + 'px)';
+      if (instant) { void pill.offsetWidth; pill.classList.remove('no-anim'); }
+      const l = btn.offsetLeft, r = l + btn.offsetWidth;
+      if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: l - 24, behavior: instant ? 'auto' : 'smooth' });
+    }
+    function match(card, f) { return f === 'all' || (card.dataset.skills || '').split(' ').includes(f); }
+    function show(f) {
+      cards.forEach(c => c.classList.remove('is-filtering-out', 'is-filtering-in'));
+      let i = 0;
+      cards.forEach(c => {
+        const on = match(c, f);
+        c.classList.toggle('is-filter-hidden', !on);
+        if (on) {
+          c.classList.add('visible');
+          if (!reduce) { c.style.setProperty('--i', i++); void c.offsetWidth; c.classList.add('is-filtering-in'); }
+        }
+      });
+    }
+    function apply(f, instant) {
+      if (!btns.some(b => b.dataset.filter === f)) f = 'all';
+      const btn = btns.find(b => b.dataset.filter === f);
+      btns.forEach(b => { const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
+      placePill(btn, instant);
+      if (f === current && !instant) return;
+      current = f;
+      clearTimeout(timer);
+      if (instant || reduce) { show(f); return; }
+      cards.filter(c => !c.classList.contains('is-filter-hidden')).forEach(c => c.classList.add('is-filtering-out'));
+      timer = setTimeout(() => show(f), 180);
+    }
+    btns.forEach(b => {
+      b.addEventListener('click', () => {
+        apply(b.dataset.filter);
+        try { history.replaceState(history.state, '', b.dataset.filter === 'all' ? location.pathname : '#' + b.dataset.filter); } catch (e) {}
+      });
+      b.addEventListener('touchstart', () => b.classList.add('is-pressed'), { passive: true });
+      b.addEventListener('touchend',   () => b.classList.remove('is-pressed'));
+      b.addEventListener('touchcancel',() => b.classList.remove('is-pressed'));
+    });
+    const init = () => {
+      const h = location.hash.slice(1);
+      if (h && h !== 'all') apply(h, true); else placePill(btns[0], true);
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(init); else init();
+    window.addEventListener('resize', () => placePill(btns.find(b => b.classList.contains('is-active')), true));
+  })();
+
   /* ---- Page Transition: 淡出後導航 (200ms ease-out) ---- */
   document.querySelectorAll('a[href]').forEach(link => {
     const href = link.getAttribute('href');

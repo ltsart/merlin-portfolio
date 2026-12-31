@@ -3,6 +3,17 @@
    ============================================================ */
 
 /* === 1. DESIGN TOKENS === */
+/* z-index 分層：全站浮動層一律用這組名稱，不要再直接寫數字
+   （元件內部的 -1／0／1／2／3 只在元件自己的堆疊範圍內有效，維持數字即可） */
+:root {
+  --z-float:    100;  /* 回到頂端 */
+  --z-nav:      200;  /* 導覽列 */
+  --z-nav-top:  201;  /* 返回鈕（疊在導覽列上） */
+  --z-menu:     300;  /* 手機選單 */
+  --z-modal:    500;  /* 聯絡視窗 */
+  --z-lightbox: 600;  /* 圖片燈箱 */
+}
+
 :root {
   --primary:       #0fbb9f;
   --primary-dark:  #0a9a83;
@@ -94,7 +105,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   left: 0;
   right: 0;
   margin-top: 0;
-  z-index: 200;
+  z-index: var(--z-nav);
   height: 100px;
   /* nav bar 本身透明，毛玻璃只在左右兩個 pill 上 */
   background: transparent;
@@ -193,7 +204,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: flex;
   position: fixed;
   inset: 0;
-  z-index: 300;
+  z-index: var(--z-menu);
   background: rgba(255,255,255,.97);
   backdrop-filter: blur(20px);
   flex-direction: column;
@@ -250,7 +261,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   top: 150px;  /* margin(40px) + nav(100px) + 10px gap */
   /* 對齊 nav-inner 左緣：nav-inner 最寬 1272px 居中 → left = max(0, (100vw-1272px)/2) */
   left: max(0px, calc((100vw - 1272px) / 2));
-  z-index: 201; /* above nav */
+  z-index: var(--z-nav-top); /* 疊在導覽列上 */
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1308,7 +1319,7 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--t), transform var(--t), box-shadow var(--t);
-  z-index: 100;
+  z-index: var(--z-float);
   cursor: pointer;
   border: 1px solid var(--border);
 }
@@ -1326,7 +1337,7 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
   inset: 0;
   background: rgba(0,0,0,.32);
   backdrop-filter: blur(6px);
-  z-index: 500;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1528,7 +1539,7 @@ html:has(.proj-hero-wrap) { overflow-anchor: none; }
 }
 .proj-detail-page .proj-img:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 .lightbox {
-  position: fixed; inset: 0; z-index: 600;
+  position: fixed; inset: 0; z-index: var(--z-lightbox);
   background: rgba(14,14,14,.92);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -2234,4 +2245,37 @@ html[data-theme="dark"] .site-nav .btn-contact {
 .nav-logo:active, .nav-logo.is-pressed { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(.95); }
 @media (prefers-reduced-motion: reduce) {
   .nav-logo, .nav-right { transform: none !important; }
+}
+
+/* ============================================================
+   高度分級（elevation）：0～5 共六層，數字越大越高
+   每個元件固定住在一層，hover 時往上升一層
+   ============================================================ */
+:root {
+  --elev-c: 20,40,35; --elev-a: .035;
+  --elev-0: none;
+  --elev-1: 0 1px 1px rgba(var(--elev-c),var(--elev-a)), 0 2px 2px rgba(var(--elev-c),var(--elev-a)), 0 4px 4px rgba(var(--elev-c),var(--elev-a));
+  --elev-2: 0 1px 1px rgba(var(--elev-c),var(--elev-a)), 0 2px 2px rgba(var(--elev-c),var(--elev-a)), 0 4px 4px rgba(var(--elev-c),var(--elev-a)), 0 8px 8px rgba(var(--elev-c),var(--elev-a));
+  --elev-3: 0 1px 1px rgba(var(--elev-c),var(--elev-a)), 0 2px 2px rgba(var(--elev-c),var(--elev-a)), 0 4px 4px rgba(var(--elev-c),var(--elev-a)), 0 8px 8px rgba(var(--elev-c),var(--elev-a)), 0 16px 16px rgba(var(--elev-c),var(--elev-a));
+  --elev-4: 0 1px 1px rgba(var(--elev-c),var(--elev-a)), 0 2px 2px rgba(var(--elev-c),var(--elev-a)), 0 4px 4px rgba(var(--elev-c),var(--elev-a)), 0 8px 8px rgba(var(--elev-c),var(--elev-a)), 0 16px 16px rgba(var(--elev-c),var(--elev-a)), 0 32px 32px rgba(var(--elev-c),var(--elev-a));
+  --elev-5: 0 1px 1px rgba(var(--elev-c),var(--elev-a)), 0 2px 2px rgba(var(--elev-c),var(--elev-a)), 0 4px 4px rgba(var(--elev-c),var(--elev-a)), 0 8px 8px rgba(var(--elev-c),var(--elev-a)), 0 16px 16px rgba(var(--elev-c),var(--elev-a)), 0 32px 32px rgba(var(--elev-c),var(--elev-a)), 0 48px 64px rgba(var(--elev-c),var(--elev-a));
+}
+html[data-theme="dark"] { --elev-c: 0,0,0; --elev-a: .2; }
+
+/* 各元件住在哪一層（hover 升一層）
+   L0 一般按鈕、清單、評論卡片    L1 浮起按鈕（Contact）、清單 hover
+   L2 評論卡片輪到時              L3 回到頂端
+   L4 回到頂端 hover             L5 聯絡視窗 */
+.btn-outline, .comments-nav-btn { box-shadow: var(--elev-0); transition: background var(--t), color var(--t), border-color var(--t), transform .45s var(--spring), box-shadow .3s var(--ease); }
+.proj-list-hl { box-shadow: var(--elev-1); transition: transform .45s cubic-bezier(.22,1,.36,1), height .45s cubic-bezier(.22,1,.36,1), opacity .35s var(--ease), box-shadow .3s var(--ease); }
+.comment-card { box-shadow: var(--elev-0); }
+.comment-card.is-spotlight,
+html[data-theme="dark"] .comment-card.is-spotlight { box-shadow: var(--elev-2); }
+.back-to-top { box-shadow: var(--elev-3); }
+.modal-box { box-shadow: var(--elev-5); }
+@media (hover: hover) {
+  .btn-outline:hover, .comments-nav-btn:hover { box-shadow: var(--elev-1); }
+  .back-to-top:hover { box-shadow: var(--elev-4); }
+  .site-nav .btn-contact:hover { box-shadow: 0 1px 1px rgba(8,110,92,.14), 0 2px 3px rgba(8,110,92,.12), 0 6px 10px rgba(8,110,92,.12), 0 12px 20px rgba(8,110,92,.1), inset 0 1px 0 rgba(255,255,255,.18); }
+  html[data-theme="dark"] .site-nav .btn-contact:hover { box-shadow: 0 1px 1px rgba(0,0,0,.3), 0 3px 6px rgba(0,0,0,.25), 0 8px 16px rgba(0,0,0,.22), 0 16px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.18); }
 }

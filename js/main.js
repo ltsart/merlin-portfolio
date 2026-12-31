@@ -10,8 +10,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenu = document.querySelector('.mobile-menu');
   const mobileClose = document.querySelector('.mobile-menu-close');
 
-  const openMenu  = () => { mobileMenu?.classList.add('open');    hamburger?.classList.add('is-open'); };
-  const closeMenu = () => { mobileMenu?.classList.remove('open'); hamburger?.classList.remove('is-open'); };
+  /* ---- 上一頁／返回手勢：只在燈箱或手機選單打開時多留一筆紀錄，讓返回先關掉它們；平常交給瀏覽器正常回上一頁 ---- */
+  window.pushOverlayState = () => { if (!(history.state && history.state.overlay)) history.pushState({ overlay: true }, ''); };
+  window.popOverlayState  = () => { if (history.state && history.state.overlay) history.back(); };
+
+  const openMenu  = () => { mobileMenu?.classList.add('open');    hamburger?.classList.add('is-open'); window.pushOverlayState(); };
+  const closeMenu = (fromPop) => {
+    if (!mobileMenu?.classList.contains('open')) return;
+    mobileMenu.classList.remove('open'); hamburger?.classList.remove('is-open');
+    if (fromPop !== true) window.popOverlayState();
+  };
 
   if (hamburger && mobileMenu) {
     hamburger.addEventListener('click', openMenu);
@@ -21,24 +29,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---- Prevent Android back gesture from exiting the site ---- */
-  // Push a buffer entry so the first back gesture doesn't exit to blank screen.
-  // For a static multi-page site, popstate only fires for same-URL pushState
-  // history states (not for navigating between .html pages), so this is safe.
-  history.pushState(null, '');
+  // 首頁、而且是從站外進來（再上一頁就會離開網站）：留一筆緩衝，第一次返回先留在首頁
+  const atHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+  const fromSite = document.referrer && document.referrer.indexOf(location.host) > -1;
+  if (atHome && !fromSite && !history.state) history.pushState({ homeGuard: true }, '');
   window.addEventListener('popstate', function () {
-    if (window.isLightboxOpen && window.isLightboxOpen()) {
-      window.closeLightbox(); // 燈箱開著時，返回手勢先關閉燈箱
-      history.pushState(null, '');
-    } else if (mobileMenu && mobileMenu.classList.contains('open')) {
-      closeMenu(); // 如果選單開著，返回手勢先關閉選單
-    } else {
-      // 首頁、而且不是從站內其他頁過來的（再上一頁就會離開網站）：留在首頁
-      const atHome = /(^|\/)(index\.html)?$/.test(location.pathname);
-      const fromSite = document.referrer && document.referrer.indexOf(location.host) > -1;
-      if (atHome && !fromSite) history.pushState(null, '');
-      else history.back(); // 其他頁：緩衝紀錄已用掉，再往前一頁，回到真正的上一頁
-    }
+    if (window.isLightboxOpen && window.isLightboxOpen()) window.closeLightbox(true);
+    else if (mobileMenu && mobileMenu.classList.contains('open')) closeMenu(true);
+    else if (atHome && !fromSite && !history.state) history.pushState({ homeGuard: true }, '');
   });
 
   /* ---- 從上一頁／下一頁回來時（瀏覽器快取還原），把離開前的淡出狀態復原，不然整頁會是空白 ---- */
@@ -587,6 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
     function open(i, viaKey) {
+      if (lb.hidden) window.pushOverlayState && window.pushOverlayState();
       lastFocus = document.activeElement;
       // 頁面上還沒載入的圖一起載，關閉時版面高度才正確
       pageImgs.forEach(im => { if (im.loading === 'lazy') im.loading = 'eager'; });
@@ -598,8 +597,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // 用滑鼠點開時不顯示焦點框，用鍵盤開啟才顯示
       closeBtn.focus({ preventScroll: true, focusVisible: !!viaKey });
     }
-    function close() {
+    function close(fromPop) {
       if (lb.hidden) return;
+      if (fromPop !== true && window.popOverlayState) window.popOverlayState();
       lb.classList.remove('open');
       setZoom(false);
       lockPage(false);

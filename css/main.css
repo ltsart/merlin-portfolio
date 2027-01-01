@@ -2347,3 +2347,11 @@ html[data-theme="dark"] .hero::before { opacity: .5; filter: saturate(2.4) brigh
 
 /* About Intro：多行段落改成齊左比較好讀；文字區塊本身維持置中，跟上方標題對齊 */
 .intro-text { text-align: left; max-width: 640px; margin-left: auto; margin-right: auto; }
+
+/* 手機版 Header：Logo 字標放大後跟深淺切換鈕貼在一起，收窄 Logo 與切換鈕的內距，三個膠囊之間固定留 8px */
+@media (max-width: 600px) {
+  .nav-inner { padding: 0 16px; gap: 8px; }
+  .nav-logo { padding: 0 16px; font-size: 15px; gap: 5px; flex: none; }
+  .nav-toggle-wrap { padding: 0 8px; margin-right: 0; flex: none; }
+  .nav-hamburger { flex: none; }
+}
